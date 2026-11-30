@@ -172,7 +172,7 @@ function NewProjectModal({ open, onClose, onCreate, creating }: { open: boolean;
         </div>
         <div style={{ height: 1, background: "rgba(255,255,255,.07)", margin: "0 22px" }} />
         <div style={{ padding: "14px 22px 20px" }}>
-          <button type="button" onClick={submit} disabled={creating || !name.trim()} style={{ width: "100%", height: 44, borderRadius: 12, background: name.trim() ? `linear-gradient(135deg, ${LEMON_BRIGHT} 0%, ${LEMON} 60%, #4338ca 100%)` : "rgba(255,255,255,0.06)", border: "none", fontSize: 14, fontWeight: 800, color: name.trim() ? "#141005" : "rgba(255,255,255,0.3)", cursor: name.trim() && !creating ? "pointer" : "not-allowed", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, boxShadow: name.trim() ? "0 8px 28px rgba(252,216,70,0.40)" : "none" }}>
+          <button type="button" onClick={submit} disabled={creating || !name.trim()} style={{ width: "100%", height: 44, borderRadius: 12, background: name.trim() ? `linear-gradient(135deg, ${LEMON_BRIGHT} 0%, ${LEMON} 60%, #4338ca 100%)` : "rgba(255,255,255,0.06)", border: "none", fontSize: 14, fontWeight: 800, color: name.trim() ? "#ffffff" : "rgba(255,255,255,0.3)", cursor: name.trim() && !creating ? "pointer" : "not-allowed", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, boxShadow: name.trim() ? "0 8px 28px rgba(99,102,241,0.40)" : "none" }}>
             {creating ? <div style={{ width: 16, height: 16, borderRadius: "50%", border: "2px solid rgba(0,0,0,.15)", borderTopColor: "rgba(0,0,0,.6)", animation: "gSpin .7s linear infinite" }} /> : <><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>Create project</>}
           </button>
         </div>
@@ -341,7 +341,7 @@ function ConnectStudioModal({ open, onClose, onConnected }: { open: boolean; onC
               )}
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
                 {!state.ok && (
-                  <button type="button" onClick={startRojo} disabled={busy} style={{ flex: 1, minWidth: 130, padding: "12px 18px", background: `linear-gradient(135deg, ${LEMON_BRIGHT} 0%, ${LEMON} 60%, #4338ca 100%)`, color: "#141005", border: "none", borderRadius: 12, fontSize: 14, fontWeight: 800, cursor: busy ? "wait" : "pointer", fontFamily: "inherit", boxShadow: "0 6px 24px rgba(99,102,241,0.40)", opacity: busy ? 0.7 : 1 }}>
+                  <button type="button" onClick={startRojo} disabled={busy} style={{ flex: 1, minWidth: 130, padding: "12px 18px", background: `linear-gradient(135deg, ${LEMON_BRIGHT} 0%, ${LEMON} 60%, #4338ca 100%)`, color: "#ffffff", border: "none", borderRadius: 12, fontSize: 14, fontWeight: 800, cursor: busy ? "wait" : "pointer", fontFamily: "inherit", boxShadow: "0 6px 24px rgba(99,102,241,0.40)", opacity: busy ? 0.7 : 1 }}>
                     {busy ? "Avvio…" : "Avvia Rojo"}
                   </button>
                 )}
@@ -794,7 +794,7 @@ export default function LocalDashboard() {
 
   if (!authChecked) {
     return (
-      <div style={{ minHeight: "100vh", background: "#101013", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: INTER }}>
+      <div style={{ minHeight: "100vh", background: "#0b0d12", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: INTER }}>
         <div style={{ width: 40, height: 40, borderRadius: "50%", border: "3px solid rgba(255,255,255,.25)", borderTopColor: "#fff", animation: "gSpin .75s linear infinite" }} />
         <style>{`@keyframes gSpin { to { transform: rotate(360deg) } }`}</style>
       </div>
@@ -807,27 +807,27 @@ export default function LocalDashboard() {
         <style>{`
           @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
           *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-          body { font-family: ${INTER}; -webkit-font-smoothing: antialiased; color: #ececec; background: #101013; }
+          body { font-family: ${INTER}; -webkit-font-smoothing: antialiased; color: #ececec; background: #0b0d12; }
           ::placeholder { color: rgba(255,255,255,0.30); }
-          input:focus { outline: none; border-color: rgba(252,216,70,0.55) !important; box-shadow: 0 0 0 3px rgba(252,216,70,0.14) !important; }
+          input:focus { outline: none; border-color: rgba(99,102,241,0.55) !important; box-shadow: 0 0 0 3px rgba(99,102,241,0.14) !important; }
           @keyframes gSpin { to { transform: rotate(360deg) } }
           @keyframes gCardIn { from { opacity: 0; transform: translateY(16px) } to { opacity: 1; transform: translateY(0) } }
           .lm-auth-btn:hover { filter: brightness(1.07); }
           .lm-auth-btn:active { transform: scale(0.99); }
         `}</style>
-        <div style={{ minHeight: "100vh", background: "radial-gradient(60% 40% at 50% 0%, rgba(252,216,70,0.05) 0%, rgba(252,216,70,0) 70%), #101013", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: 24, fontFamily: INTER }}>
+        <div style={{ minHeight: "100vh", background: "radial-gradient(60% 40% at 50% 0%, rgba(99,102,241,0.05) 0%, rgba(99,102,241,0) 70%), #0b0d12", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: 24, fontFamily: INTER }}>
           <div style={{ display: "flex", justifyContent: "center", marginBottom: 26 }}>
             <img src="/icons/vexa-mark-cream.png" alt="Vexa" width={48} height={48} style={{ objectFit: "contain", borderRadius: 13 }} />
           </div>
-          <div style={{ fontFamily: "Georgia, 'Times New Roman', serif", fontSize: 33, color: "#fff", textAlign: "center", marginBottom: 30, letterSpacing: "-0.01em" }}>{!showRegister ? "Accedi" : "Crea account"}</div>
-          <div style={{ width: "100%", maxWidth: 400, background: "#17171b", border: "1px solid rgba(255,255,255,0.09)", borderRadius: 20, padding: 28, boxShadow: "0 24px 80px rgba(0,0,0,0.5)", animation: "gCardIn .45s cubic-bezier(.16,1,.3,1) both" }}>
+          <div style={{ fontFamily: "'Space Grotesk', Inter, sans-serif", fontWeight: 700, fontSize: 33, color: "#fff", textAlign: "center", marginBottom: 30, letterSpacing: "-0.01em" }}>{!showRegister ? "Accedi" : "Crea account"}</div>
+          <div style={{ width: "100%", maxWidth: 400, background: "#151922", border: "1px solid rgba(255,255,255,0.09)", borderRadius: 20, padding: 28, boxShadow: "0 24px 80px rgba(0,0,0,0.5)", animation: "gCardIn .45s cubic-bezier(.16,1,.3,1) both" }}>
             {!showRegister ? (
               <>
                 {loginError && <div style={{ padding: "10px 14px", background: "rgba(245,101,101,0.08)", border: "1px solid rgba(245,101,101,0.25)", borderRadius: 10, color: "#fc8181", fontSize: 13, marginBottom: 12, textAlign: "center" }}>{loginError}</div>}
                 <form onSubmit={handleLogin} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                   <input type="email" value={loginEmail} onChange={e => setLoginEmail(e.target.value)} placeholder="Inserisci la tua email" required style={{ width: "100%", height: 46, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.10)", borderRadius: 12, padding: "0 15px", fontSize: 14, color: "#fff", fontFamily: "inherit", outline: "none" }} />
                   <input type="password" value={loginPass} onChange={e => setLoginPass(e.target.value)} placeholder="Password" required style={{ width: "100%", height: 46, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.10)", borderRadius: 12, padding: "0 15px", fontSize: 14, color: "#fff", fontFamily: "inherit", outline: "none" }} />
-                  <button type="submit" disabled={loginLoading} className="lm-auth-btn" style={{ height: 48, borderRadius: 12, background: `linear-gradient(135deg, ${LEMON_BRIGHT} 0%, ${LEMON} 60%, #4338ca 100%)`, border: "none", fontSize: 14.5, fontWeight: 800, color: "#141005", cursor: loginLoading ? "not-allowed" : "pointer", fontFamily: "inherit", boxShadow: "0 8px 28px rgba(252,216,70,0.30)", opacity: loginLoading ? 0.6 : 1, transition: "all .18s ease" }}>
+                  <button type="submit" disabled={loginLoading} className="lm-auth-btn" style={{ height: 48, borderRadius: 12, background: `linear-gradient(135deg, ${LEMON_BRIGHT} 0%, ${LEMON} 60%, #4338ca 100%)`, border: "none", fontSize: 14.5, fontWeight: 800, color: "#ffffff", cursor: loginLoading ? "not-allowed" : "pointer", fontFamily: "inherit", boxShadow: "0 8px 28px rgba(99,102,241,0.30)", opacity: loginLoading ? 0.6 : 1, transition: "all .18s ease" }}>
                     {loginLoading ? "Accesso..." : "Continua con email"}
                   </button>
                 </form>
@@ -839,12 +839,12 @@ export default function LocalDashboard() {
             ) : (
               <>
                 {regError && <div style={{ padding: "10px 14px", background: "rgba(245,101,101,0.08)", border: "1px solid rgba(245,101,101,0.25)", borderRadius: 10, color: "#fc8181", fontSize: 13, marginBottom: 12, textAlign: "center" }}>{regError}</div>}
-                {regNotice && <div style={{ padding: "10px 14px", background: "rgba(252,216,70,0.08)", border: "1px solid rgba(252,216,70,0.28)", borderRadius: 10, color: LEMON, fontSize: 13, marginBottom: 12, textAlign: "center" }}>{regNotice}</div>}
+                {regNotice && <div style={{ padding: "10px 14px", background: "rgba(99,102,241,0.08)", border: "1px solid rgba(99,102,241,0.28)", borderRadius: 10, color: LEMON, fontSize: 13, marginBottom: 12, textAlign: "center" }}>{regNotice}</div>}
                 {regStep === "form" ? (
                 <form onSubmit={handleRegister} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                   <input type="email" value={regEmail} onChange={e => setRegEmail(e.target.value)} placeholder="Inserisci la tua email" required style={{ width: "100%", height: 46, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.10)", borderRadius: 12, padding: "0 15px", fontSize: 14, color: "#fff", fontFamily: "inherit", outline: "none" }} />
                   <input type="password" value={regPass} onChange={e => setRegPass(e.target.value)} placeholder="Password (min 6)" required minLength={6} style={{ width: "100%", height: 46, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.10)", borderRadius: 12, padding: "0 15px", fontSize: 14, color: "#fff", fontFamily: "inherit", outline: "none" }} />
-                  <button type="submit" disabled={regLoading} className="lm-auth-btn" style={{ height: 48, borderRadius: 12, background: `linear-gradient(135deg, ${LEMON_BRIGHT} 0%, ${LEMON} 60%, #4338ca 100%)`, border: "none", fontSize: 14.5, fontWeight: 800, color: "#141005", cursor: regLoading ? "not-allowed" : "pointer", fontFamily: "inherit", boxShadow: "0 8px 28px rgba(252,216,70,0.30)", opacity: regLoading ? 0.6 : 1, transition: "all .18s ease" }}>
+                  <button type="submit" disabled={regLoading} className="lm-auth-btn" style={{ height: 48, borderRadius: 12, background: `linear-gradient(135deg, ${LEMON_BRIGHT} 0%, ${LEMON} 60%, #4338ca 100%)`, border: "none", fontSize: 14.5, fontWeight: 800, color: "#ffffff", cursor: regLoading ? "not-allowed" : "pointer", fontFamily: "inherit", boxShadow: "0 8px 28px rgba(99,102,241,0.30)", opacity: regLoading ? 0.6 : 1, transition: "all .18s ease" }}>
                     {regLoading ? "Invio codice..." : "Invia codice"}
                   </button>
                 </form>
@@ -853,10 +853,10 @@ export default function LocalDashboard() {
                   <div style={{ fontSize: 13, color: "rgba(255,255,255,0.55)", textAlign: "center", lineHeight: 1.6 }}>
                     Ti abbiamo inviato un codice a<br /><b style={{ color: "#fff" }}>{regEmail}</b>
                   </div>
-                  {regDevCode && <div style={{ padding: "10px 14px", background: "rgba(252,216,70,0.08)", border: "1px solid rgba(252,216,70,0.28)", borderRadius: 10, color: LEMON, fontSize: 13, textAlign: "center" }}>Email non configurata — codice: <b style={{ fontSize: 17, letterSpacing: 3 }}>{regDevCode}</b></div>}
+                  {regDevCode && <div style={{ padding: "10px 14px", background: "rgba(99,102,241,0.08)", border: "1px solid rgba(99,102,241,0.28)", borderRadius: 10, color: LEMON, fontSize: 13, textAlign: "center" }}>Email non configurata — codice: <b style={{ fontSize: 17, letterSpacing: 3 }}>{regDevCode}</b></div>}
                   {regCodeError && <div style={{ padding: "10px 14px", background: "rgba(245,101,101,0.08)", border: "1px solid rgba(245,101,101,0.25)", borderRadius: 10, color: "#fc8181", fontSize: 13, textAlign: "center" }}>{regCodeError}</div>}
                   <input value={regCode} onChange={e => setRegCode(e.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="Codice a 6 cifre" required minLength={6} maxLength={6} inputMode="numeric" autoFocus style={{ width: "100%", height: 52, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.10)", borderRadius: 12, padding: "0 15px", fontSize: 20, letterSpacing: 6, textAlign: "center", color: "#fff", fontFamily: "inherit", outline: "none", fontWeight: 700 }} />
-                  <button type="submit" disabled={regCodeLoading || regCode.length < 6} className="lm-auth-btn" style={{ height: 48, borderRadius: 12, background: `linear-gradient(135deg, ${LEMON_BRIGHT} 0%, ${LEMON} 60%, #4338ca 100%)`, border: "none", fontSize: 14.5, fontWeight: 800, color: "#141005", cursor: regCodeLoading || regCode.length < 6 ? "not-allowed" : "pointer", fontFamily: "inherit", boxShadow: "0 8px 28px rgba(252,216,70,0.30)", opacity: regCodeLoading || regCode.length < 6 ? 0.6 : 1, transition: "all .18s ease" }}>
+                  <button type="submit" disabled={regCodeLoading || regCode.length < 6} className="lm-auth-btn" style={{ height: 48, borderRadius: 12, background: `linear-gradient(135deg, ${LEMON_BRIGHT} 0%, ${LEMON} 60%, #4338ca 100%)`, border: "none", fontSize: 14.5, fontWeight: 800, color: "#ffffff", cursor: regCodeLoading || regCode.length < 6 ? "not-allowed" : "pointer", fontFamily: "inherit", boxShadow: "0 8px 28px rgba(99,102,241,0.30)", opacity: regCodeLoading || regCode.length < 6 ? 0.6 : 1, transition: "all .18s ease" }}>
                     {regCodeLoading ? "Verifica..." : "Verifica e crea account"}
                   </button>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 2 }}>
@@ -903,11 +903,11 @@ export default function LocalDashboard() {
         .lm-marquee:hover { animation-play-state: paused; }
         .lm-side-row:hover { background: rgba(255,255,255,0.09) !important; }
         .lm-side-row:hover span:first-of-type { color: #fff !important; }
-        .lm-pill:hover { background: rgba(255,255,255,0.10) !important; border-color: rgba(252,216,70,0.35) !important; transform: translateY(-1px); }
+        .lm-pill:hover { background: rgba(255,255,255,0.10) !important; border-color: rgba(99,102,241,0.35) !important; transform: translateY(-1px); }
         .lm-pill:active { transform: translateY(0) scale(0.98); }
         .lm-new-btn:hover { filter: brightness(0.94); transform: translateY(-1px); }
         .lm-new-btn:active { transform: translateY(0) scale(0.98); }
-        .lm-generate:hover { filter: brightness(1.06); transform: translateY(-1px); box-shadow: 0 10px 32px rgba(252,216,70,0.55) !important; }
+        .lm-generate:hover { filter: brightness(1.06); transform: translateY(-1px); box-shadow: 0 10px 32px rgba(99,102,241,0.55) !important; }
         .lm-generate:active { transform: translateY(0) scale(0.98); }
         .lm-gen-row:hover { background: rgba(255,255,255,0.06) !important; }
         .lm-del { opacity: 0; transition: opacity .15s ease; }
@@ -916,7 +916,11 @@ export default function LocalDashboard() {
         .cl-icon:hover { background: rgba(255,255,255,0.08) !important; color: #fff !important; }
         .cl-icon2:hover { background: rgba(255,255,255,0.08) !important; color: #fff !important; }
         .cl-link:hover { color: #fff !important; }
-        .cl-input::placeholder { color: #8f8e87; }
+        .cl-input::placeholder { color: #6b7280; }
+        .vx-composer-card { transition: border-color .2s ease, box-shadow .2s ease; }
+        .vx-composer-card:focus-within { border-color: rgba(99,102,241,0.55) !important; box-shadow: 0 0 0 3px rgba(99,102,241,0.10), 0 26px 70px rgba(0,0,0,0.45) !important; }
+        .lm-side-row { border-left: 2px solid transparent; }
+        .lm-side-row:hover { background: rgba(99,102,241,0.10) !important; border-left-color: rgba(99,102,241,0.65); }
       `}</style>
 
       {loadingProject && (
@@ -930,10 +934,19 @@ export default function LocalDashboard() {
       <DeleteConfirmModal open={deleteOpen} projectName={deleteName} onConfirm={confirmDelete} onCancel={() => { setDeleteOpen(false); setDeleteId(null); setDeleteName(""); }} />
       <ConnectStudioModal open={connectOpen} onClose={() => setConnectOpen(false)} onConnected={() => { setStudioConnected(true); setConnectOpen(false); }} />
 
-      <div style={{ display: "flex", minHeight: "100vh", height: "100vh", fontFamily: INTER, background: "#1b1a18", overflow: "hidden" }}>
+      <div style={{ display: "flex", minHeight: "100vh", height: "100vh", fontFamily: INTER, background: "radial-gradient(1000px 520px at 12% -8%, rgba(99,102,241,0.13), transparent 62%), radial-gradient(900px 480px at 92% 108%, rgba(139,92,246,0.10), transparent 62%), #0b0d12", overflow: "hidden" }}>
         {/* ============ SIDEBAR ============ */}
-        <aside style={{ width: sidebarOpen ? 264 : 52, flexShrink: 0, background: "#212120", borderRight: "1px solid rgba(255,255,255,0.06)", display: "flex", flexDirection: "column", height: "100vh", transition: "width .18s ease", overflow: "hidden" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 2, padding: "10px 8px 4px" }}>
+        <aside style={{ width: sidebarOpen ? 264 : 52, flexShrink: 0, background: "#101319", borderRight: "1px solid rgba(255,255,255,0.06)", display: "flex", flexDirection: "column", height: "100vh", transition: "width .18s ease", overflow: "hidden" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 9, padding: "14px 12px 8px", flexShrink: 0 }}>
+            <LandingStar size={22} />
+            {sidebarOpen && (
+              <>
+                <span style={{ fontSize: 15, fontWeight: 700, letterSpacing: "-0.02em", color: "#eef0f7" }}>Vexa</span>
+                <span style={{ fontSize: 9.5, fontWeight: 700, letterSpacing: "0.08em", color: "#8b92a6", border: "1px solid rgba(255,255,255,0.10)", borderRadius: 5, padding: "1px 5px" }}>BETA</span>
+              </>
+            )}
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: 2, padding: "0 8px 4px" }}>
             <button type="button" className="cl-icon" title={sidebarOpen ? "Nascondi barra" : "Mostra barra"} onClick={() => setSidebarOpen(v => !v)} style={{ width: 30, height: 30, borderRadius: 8, border: "none", background: "transparent", color: "rgba(255,255,255,0.6)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }} onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "rgba(255,255,255,0.08)"; (e.currentTarget as HTMLButtonElement).style.color = "#fff" }} onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "transparent"; (e.currentTarget as HTMLButtonElement).style.color = "rgba(255,255,255,0.6)" }}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><rect x="3" y="3" width="18" height="18" rx="2.5" /><line x1="9.5" y1="3" x2="9.5" y2="21" /></svg>
             </button>
@@ -962,7 +975,7 @@ export default function LocalDashboard() {
               </div>
 
               <div style={{ padding: "0 10px 6px", display: "flex", flexDirection: "column", gap: 2 }}>
-                <button type="button" className="lm-new-btn" onClick={() => setNewOpen(true)} style={{ width: "100%", height: 36, borderRadius: 9, background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.06)", color: "#fff", fontSize: 13.5, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 9, padding: "0 10px", transition: "all .15s ease" }}>
+                <button type="button" className="lm-new-btn" onClick={() => setNewOpen(true)} style={{ width: "100%", height: 36, borderRadius: 10, background: "linear-gradient(135deg, rgba(99,102,241,0.22) 0%, rgba(99,102,241,0.10) 100%)", border: "1px solid rgba(99,102,241,0.28)", color: "#eef0f7", fontSize: 13.5, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 9, padding: "0 10px", transition: "all .15s ease" }}>
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
                   Nuovo
                 </button>
@@ -1003,7 +1016,7 @@ export default function LocalDashboard() {
               <div style={{ borderTop: "1px solid rgba(255,255,255,0.06)", padding: "8px 10px 10px", display: "flex", alignItems: "center", gap: 4 }}>
                 <div ref={acctMenuRef} style={{ position: "relative", flex: 1, minWidth: 0 }}>
                   <button type="button" className="lm-gen-row" onClick={() => setAcctMenuOpen(v => !v)} style={{ width: "100%", display: "flex", alignItems: "center", gap: 8, background: "none", border: "none", borderRadius: 9, padding: "6px 7px", cursor: "pointer", fontFamily: "inherit", transition: "background .15s ease" }}>
-                    <span style={{ width: 22, height: 22, borderRadius: "50%", background: `linear-gradient(135deg, ${LEMON_BRIGHT}, ${LEMON})`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 800, color: "#141005", flexShrink: 0 }}>
+                    <span style={{ width: 22, height: 22, borderRadius: "50%", background: `linear-gradient(135deg, ${LEMON_BRIGHT}, ${LEMON})`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 800, color: "#ffffff", flexShrink: 0 }}>
                       {(userEmail || "V").charAt(0).toUpperCase()}
                     </span>
                     <span style={{ flex: 1, textAlign: "left", fontSize: 13, fontWeight: 600, color: "rgba(255,255,255,0.85)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{(userEmail || "").split("@")[0] || "ospite"}</span>
@@ -1011,7 +1024,7 @@ export default function LocalDashboard() {
                     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" style={{ opacity: 0.45, transform: acctMenuOpen ? "rotate(180deg)" : "none", transition: "transform .18s ease" }}><path d="M1.5 3.5l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
                   </button>
                   {acctMenuOpen && (
-                    <div style={{ position: "absolute", bottom: "calc(100% + 8px)", left: 0, width: 220, background: "#2a2a27", border: "1px solid #3b3a37", borderRadius: 13, padding: 5, zIndex: 120, boxShadow: "0 20px 50px rgba(0,0,0,0.5)" }}>
+                    <div style={{ position: "absolute", bottom: "calc(100% + 8px)", left: 0, width: 220, background: "#171b24", border: "1px solid rgba(255,255,255,0.09)", borderRadius: 13, padding: 5, zIndex: 120, boxShadow: "0 20px 50px rgba(0,0,0,0.5)" }}>
                       <div style={{ padding: "9px 11px", fontSize: 11.5, color: "rgba(255,255,255,0.45)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{userEmail || "account locale"}</div>
                       <div style={{ height: 1, background: "rgba(255,255,255,0.07)", margin: "3px 0" }} />
                       <button type="button" className="lm-gen-row" onClick={handleSignOut} style={{ width: "100%", padding: "9px 11px", borderRadius: 9, border: "none", background: "transparent", color: "#fc8181", cursor: "pointer", textAlign: "left", fontFamily: "inherit", fontSize: 13 }}>Esci</button>
@@ -1027,18 +1040,18 @@ export default function LocalDashboard() {
         </aside>
 
         {/* ============ MAIN ============ */}
-        <main style={{ flex: 1, minWidth: 0, background: "#1b1a18", display: "flex", alignItems: "center", justifyContent: "center", position: "relative", padding: "80px 24px 40px", overflowY: "auto" }}>
+        <main style={{ flex: 1, minWidth: 0, background: "transparent", display: "flex", alignItems: "center", justifyContent: "center", position: "relative", padding: "80px 24px 40px", overflowY: "auto" }}>
           <div style={{ position: "absolute", top: 20, left: "50%", transform: "translateX(-50%)", display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: "rgba(255,255,255,0.62)", whiteSpace: "nowrap" }}>
             <span style={{ width: 8, height: 8, borderRadius: "50%", background: studioConnected ? "#4ade80" : "rgba(255,255,255,0.28)", boxShadow: studioConnected ? "0 0 8px rgba(74,222,128,0.7)" : "none", flexShrink: 0 }} />
             <span>{studioConnected ? "Rojo connesso" : "Rojo non connesso"}</span>
             <span style={{ color: "rgba(255,255,255,0.28)" }}>·</span>
-            <button type="button" className="cl-link" onClick={() => setConnectOpen(true)} style={{ background: "none", border: "none", padding: 0, fontFamily: "inherit", fontSize: 13, fontWeight: 500, color: "#f0efea", cursor: "pointer", textDecoration: "underline", textUnderlineOffset: 3, textDecorationColor: "rgba(255,255,255,0.45)" }}>{studioConnected ? "Riconnetti" : "Connetti a Rojo"}</button>
+            <button type="button" className="cl-link" onClick={() => setConnectOpen(true)} style={{ background: "none", border: "none", padding: 0, fontFamily: "inherit", fontSize: 13, fontWeight: 500, color: "#eef0f7", cursor: "pointer", textDecoration: "underline", textUnderlineOffset: 3, textDecorationColor: "rgba(255,255,255,0.45)" }}>{studioConnected ? "Riconnetti" : "Connetti a Rojo"}</button>
           </div>
 
           <div style={{ width: "100%", maxWidth: 760, display: "flex", flexDirection: "column", alignItems: "center", animation: "gHeroIn .55s cubic-bezier(.16,1,.3,1) both" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 13, marginBottom: 26, textAlign: "center" }}>
               <LandingStar size={30} />
-              <h1 style={{ margin: 0, fontFamily: "Georgia, 'Times New Roman', serif", fontWeight: 400, fontSize: "clamp(26px, 2.7vw, 37px)", letterSpacing: "-0.012em", lineHeight: 1.15, color: "#f6f5f0" }}>
+              <h1 style={{ margin: 0, fontFamily: "'Space Grotesk', Inter, sans-serif", fontWeight: 700, fontSize: "clamp(30px, 3.1vw, 42px)", letterSpacing: "-0.032em", lineHeight: 1.12, background: "linear-gradient(180deg, #ffffff 10%, #b9c1ee 100%)", WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent", color: "#f2f4fb" }}>
                 {(() => {
                   const h = new Date().getHours();
                   const part = h >= 5 && h < 12 ? "Buongiorno" : h >= 12 && h < 18 ? "Buon pomeriggio" : h >= 18 && h < 23 ? "Buonasera" : "Buonanotte";
@@ -1048,7 +1061,7 @@ export default function LocalDashboard() {
               </h1>
             </div>
 
-            <div style={{ width: "100%", maxWidth: 720, background: "#262624", border: "1px solid #3a3936", borderRadius: 16, padding: "16px 18px 12px", boxShadow: "0 20px 60px rgba(0,0,0,0.30)" }}>
+            <div className="vx-composer-card" style={{ width: "100%", maxWidth: 720, background: "linear-gradient(180deg, #171c26 0%, #131720 100%)", border: "1px solid rgba(255,255,255,0.09)", borderRadius: 18, padding: "16px 18px 12px", boxShadow: "0 24px 70px rgba(0,0,0,0.40)" }}>
               <textarea
                 ref={promptRef}
                 className="cl-input"
@@ -1058,7 +1071,7 @@ export default function LocalDashboard() {
                 onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); submitPrompt(); } }}
                 placeholder="Come posso aiutarti oggi?"
                 rows={1}
-                style={{ width: "100%", background: "transparent", border: "none", boxShadow: "none", resize: "none", color: "#f0efea", fontSize: 15.5, lineHeight: 1.55, fontFamily: "inherit", minHeight: 54, maxHeight: 220, overflowY: "auto", padding: 0 }}
+                style={{ width: "100%", background: "transparent", border: "none", boxShadow: "none", resize: "none", color: "#eef0f7", fontSize: 15.5, lineHeight: 1.55, fontFamily: "inherit", minHeight: 54, maxHeight: 220, overflowY: "auto", padding: 0 }}
               />
               <div style={{ display: "flex", alignItems: "center", marginTop: 4 }}>
                 <button type="button" onClick={() => setNewOpen(true)} title="Nuovo progetto" className="cl-icon2" style={{ width: 30, height: 30, borderRadius: 8, border: "none", background: "transparent", color: "rgba(255,255,255,0.72)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
@@ -1070,11 +1083,11 @@ export default function LocalDashboard() {
                   onClick={submitPrompt}
                   disabled={!prompt.trim() || generating}
                   title="Invia (Invio)"
-                  style={{ width: 30, height: 30, borderRadius: 8, border: "none", background: prompt.trim() ? LEMON : "transparent", color: prompt.trim() ? "#141310" : "rgba(255,255,255,0.25)", display: "flex", alignItems: "center", justifyContent: "center", cursor: prompt.trim() && !generating ? "pointer" : "not-allowed", transition: "all .18s ease", marginLeft: 4 }}
+                  style={{ width: 34, height: 34, borderRadius: 11, border: "none", background: prompt.trim() ? "linear-gradient(135deg, #818cf8 0%, #6366f1 55%, #4f46e5 100%)" : "rgba(255,255,255,0.05)", color: prompt.trim() ? "#ffffff" : "rgba(255,255,255,0.28)", boxShadow: prompt.trim() ? "0 8px 22px rgba(99,102,241,0.42)" : "none", display: "flex", alignItems: "center", justifyContent: "center", cursor: prompt.trim() && !generating ? "pointer" : "not-allowed", transition: "all .18s ease", marginLeft: 4 }}
                 >
                   {generating
-                    ? <span style={{ width: 13, height: 13, borderRadius: "50%", border: "2px solid rgba(0,0,0,.25)", borderTopColor: "rgba(0,0,0,.7)", animation: "gSpin .7s linear infinite" }} />
-                    : <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="13 6 19 12 13 18" /></svg>}
+                    ? <span style={{ width: 13, height: 13, borderRadius: "50%", border: "2px solid rgba(255,255,255,.25)", borderTopColor: "#ffffff", animation: "gSpin .7s linear infinite" }} />
+                    : <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 2 11 13" /><path d="M22 2 15 22 11 13 2 9z" /></svg>}
                 </button>
               </div>
             </div>
@@ -1086,8 +1099,8 @@ export default function LocalDashboard() {
                   <svg width="11" height="11" viewBox="0 0 11 11" fill="none" style={{ opacity: 0.55, transform: projMenuOpen ? "rotate(180deg)" : "none", transition: "transform .18s ease" }}><path d="M1.5 3.5l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 </button>
                 {projMenuOpen && (
-                  <div style={{ position: "absolute", bottom: "calc(100% + 10px)", left: 0, width: 250, background: "#2a2a27", border: "1px solid #3b3a37", borderRadius: 13, padding: 6, zIndex: 120, boxShadow: "0 20px 50px rgba(0,0,0,0.5)" }}>
-                    <button type="button" className="lm-gen-row" onClick={() => { setProjMenuOpen(false); setNewOpen(true); }} style={{ width: "100%", padding: "9px 11px", borderRadius: 9, border: "none", background: "transparent", color: "#f0efea", cursor: "pointer", textAlign: "left", fontFamily: "inherit", fontSize: 13 }}>Nuovo progetto</button>
+                  <div style={{ position: "absolute", bottom: "calc(100% + 10px)", left: 0, width: 250, background: "#171b24", border: "1px solid rgba(255,255,255,0.09)", borderRadius: 13, padding: 6, zIndex: 120, boxShadow: "0 20px 50px rgba(0,0,0,0.5)" }}>
+                    <button type="button" className="lm-gen-row" onClick={() => { setProjMenuOpen(false); setNewOpen(true); }} style={{ width: "100%", padding: "9px 11px", borderRadius: 9, border: "none", background: "transparent", color: "#eef0f7", cursor: "pointer", textAlign: "left", fontFamily: "inherit", fontSize: 13 }}>Nuovo progetto</button>
                     {projects.length > 0 && <div style={{ height: 1, background: "rgba(255,255,255,0.07)", margin: "3px 0" }} />}
                     {projects.slice(0, 5).map(p => (
                       <button key={p.id} type="button" className="lm-gen-row" onClick={() => { setProjMenuOpen(false); openProject(p.id); }} style={{ width: "100%", padding: "9px 11px", borderRadius: 9, border: "none", background: "transparent", color: "rgba(255,255,255,0.7)", cursor: "pointer", textAlign: "left", fontFamily: "inherit", fontSize: 13, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{p.name}</button>
@@ -1098,12 +1111,12 @@ export default function LocalDashboard() {
 
               <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
                 <div style={{ position: "relative" }}>
-                  <button type="button" className="cl-link" onClick={() => setModelOpen(o => !o)} style={{ background: "none", border: "none", padding: 0, fontFamily: "inherit", fontSize: 13, fontWeight: 500, color: "#f0efea", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 5 }}>
+                  <button type="button" className="cl-link" onClick={() => setModelOpen(o => !o)} style={{ background: "none", border: "none", padding: 0, fontFamily: "inherit", fontSize: 13, fontWeight: 500, color: "#eef0f7", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 5 }}>
                     {selLabel}
                     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" style={{ opacity: 0.55, transform: modelOpen ? "rotate(180deg)" : "none", transition: "transform .18s ease" }}><path d="M1.5 3.5l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
                   </button>
                   {modelOpen && (
-                    <div style={{ position: "absolute", zIndex: 62, bottom: "calc(100% + 10px)", right: 0, width: 240, maxHeight: 320, overflowY: "auto", background: "#2a2a27", border: "1px solid #3b3a37", borderRadius: 13, padding: 6, boxShadow: "0 20px 50px rgba(0,0,0,0.55)" }}>
+                    <div style={{ position: "absolute", zIndex: 62, bottom: "calc(100% + 10px)", right: 0, width: 240, maxHeight: 320, overflowY: "auto", background: "#171b24", border: "1px solid rgba(255,255,255,0.09)", borderRadius: 13, padding: 6, boxShadow: "0 20px 50px rgba(0,0,0,0.55)" }}>
                       <div style={{ fontSize: 10, fontWeight: 700, color: "rgba(255,255,255,0.3)", textTransform: "uppercase", letterSpacing: "0.08em", padding: "5px 10px" }}>Modello</div>
                       {modelOptions.map(o => (
                         <button key={o.id || "__auto__"} type="button" disabled={o.disabled} onClick={() => pickModel(o.id)} className="lm-gen-row" style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "9px 10px", background: selModel === o.id ? "rgba(255,255,255,0.07)" : "transparent", border: "none", borderRadius: 9, cursor: o.disabled ? "default" : "pointer", fontFamily: "inherit", textAlign: "left", opacity: o.disabled ? 0.45 : 1 }}>

@@ -40,7 +40,7 @@ const STATUS_UI: Record<string, { label: string; tone: string }> = {
   downloading: { label: "Scaricamento modello locale…", tone: "#a78bfa" },
   downloaded: { label: "Modello scaricato, avvio…", tone: "#a78bfa" },
   starting: { label: "Caricamento modello locale (può richiedere un minuto)…", tone: "#a78bfa" },
-  ready: { label: "Modello locale attivo — genera subito senza API key", tone: "#fcd846" },
+  ready: { label: "Modello locale attivo — genera subito senza API key", tone: "#818cf8" },
   error: { label: "Modello locale non disponibile", tone: "#f48fb1" },
 }
 
@@ -115,7 +115,7 @@ export default function KeySetupNim() {
     <>
     <div style={{
       width: "100%", marginTop: 26, padding: 20, borderRadius: 18,
-      background: "linear-gradient(135deg, rgba(167,139,250,0.10), rgba(252,216,70,0.08))",
+      background: "linear-gradient(135deg, rgba(167,139,250,0.10), rgba(99,102,241,0.08))",
       border: "1px solid rgba(167,139,250,0.28)",
       boxShadow: "0 12px 40px rgba(0,0,0,0.35)",
       textAlign: "left", animation: "fadeSlideUp .5s cubic-bezier(.16,1,.3,1) both",
@@ -144,7 +144,7 @@ export default function KeySetupNim() {
             {downloading && (
               <div style={{ marginTop: 12 }}>
                 <div style={{ height: 8, borderRadius: 100, background: "rgba(255,255,255,0.10)", overflow: "hidden" }}>
-                  <div style={{ height: "100%", width: `${llm?.progress || 0}%`, background: "linear-gradient(90deg,#a78bfa,#fcd846)", borderRadius: 100, transition: "width .6s ease" }} />
+                  <div style={{ height: "100%", width: `${llm?.progress || 0}%`, background: "linear-gradient(90deg,#a78bfa,#818cf8)", borderRadius: 100, transition: "width .6s ease" }} />
                 </div>
                 <p style={{ margin: "6px 0 0", fontSize: 11.5, color: dimColor }}>
                   {llm?.progress || 0}% · la prima generazione parte subito dopo il download
@@ -175,7 +175,7 @@ export default function KeySetupNim() {
         <div style={{ marginTop: 16, paddingTop: 14, borderTop: "1px solid rgba(255,255,255,0.08)" }}>
           <p style={{ margin: 0, fontSize: 12.5, lineHeight: 1.55, color: dimColor }}>
             <b style={{ color: textColor }}>Vuoi build più avanzati?</b> Collega la tua chiave NVIDIA gratuita (modello GLM-5.3):{" "}
-            <a href={NIM_URL} target="_blank" rel="noopener noreferrer" style={{ color: "#fcd846", fontWeight: 600, textDecoration: "underline" }}>
+            <a href={NIM_URL} target="_blank" rel="noopener noreferrer" style={{ color: "#818cf8", fontWeight: 600, textDecoration: "underline" }}>
               build.nvidia.com/z-ai/glm-5-3
             </a>
           </p>
@@ -190,7 +190,7 @@ export default function KeySetupNim() {
               type="button"
               onClick={storeKey}
               disabled={saving || !key.trim()}
-              style={{ padding: "10px 16px", borderRadius: 11, border: "none", cursor: "pointer", fontWeight: 700, fontSize: 13, fontFamily: "inherit", color: "#050507", background: "#fcd846", opacity: saving || !key.trim() ? 0.55 : 1, whiteSpace: "nowrap" }}
+              style={{ padding: "10px 16px", borderRadius: 11, border: "none", cursor: "pointer", fontWeight: 700, fontSize: 13, fontFamily: "inherit", color: "#050507", background: "#818cf8", opacity: saving || !key.trim() ? 0.55 : 1, whiteSpace: "nowrap" }}
             >
               {saving ? "Salvataggio…" : "Usa la mia chiave"}
             </button>
@@ -214,18 +214,18 @@ export default function KeySetupNim() {
 
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         <div style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>
-          <span style={{ fontSize: 11, marginTop: 2, color: huReady ? "#fcd846" : dimColor }}>{huReady ? "●" : "○"}</span>
+          <span style={{ fontSize: 11, marginTop: 2, color: huReady ? "#818cf8" : dimColor }}>{huReady ? "●" : "○"}</span>
           <div style={{ minWidth: 0, flex: 1 }}>
             <b style={{ fontSize: 12.5, color: "#e8e9ec" }}>Hunyuan3D 2.1</b>
             {huReady ? (
-              <p style={{ margin: "2px 0 0", fontSize: 11.5, color: "#fcd846" }}>Attivo — scegli &quot;Hunyuan3D 2.1&quot; nel tipo 3D Model.</p>
+              <p style={{ margin: "2px 0 0", fontSize: 11.5, color: "#818cf8" }}>Attivo — scegli &quot;Hunyuan3D 2.1&quot; nel tipo 3D Model.</p>
             ) : hunyuan?.state === "downloading" ? (
               <>
                 <p style={{ margin: "2px 0 0", fontSize: 11.5, color: dimColor }}>
                   Installazione dentro Vexa… {hunyuan?.progress || 0}% — ~20 GB, serve spazio libero sul disco.
                 </p>
                 <div style={{ marginTop: 8, height: 7, borderRadius: 100, background: "rgba(255,255,255,0.10)", overflow: "hidden" }}>
-                  <div style={{ height: "100%", width: `${hunyuan?.progress || 0}%`, background: "linear-gradient(90deg,#a78bfa,#fcd846)", borderRadius: 100, transition: "width .6s ease" }} />
+                  <div style={{ height: "100%", width: `${hunyuan?.progress || 0}%`, background: "linear-gradient(90deg,#a78bfa,#818cf8)", borderRadius: 100, transition: "width .6s ease" }} />
                 </div>
               </>
             ) : hunyuan?.state === "extracting" ? (

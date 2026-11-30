@@ -27,9 +27,9 @@ const TYPE_ICON: Record<string, string> = {
 const TYPE_COLOR: Record<string, string> = {
   scripting: "#7dd3fc",
   animation: "#f0abfc",
-  vfx: "#fcd846",
-  cinematic: "#c4b5fd",
-  model3d: "#fcd846",
+  vfx: "#818cf8",
+  cinematic: "#a5b4fc",
+  model3d: "#818cf8",
   sound: "#86efac",
   plan: "#fda4af",
 };
@@ -50,7 +50,7 @@ export function deriveMechanics(messages: { role: string; content: string }[]): 
         sub: type,
         type,
         icon: TYPE_ICON[type] || "bi-stars",
-        color: TYPE_COLOR[type] || "#fcd846",
+        color: TYPE_COLOR[type] || "#818cf8",
         summary: String(d.summary || p.summary || p.message || ""),
       });
     } catch {
@@ -123,7 +123,7 @@ export default function MechanicsCanvas({ projectName, messages, quickStarts, on
         {/* center project node */}
         <div style={{ position: "absolute", left: -34, top: -78, display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
           <div style={{ width: 68, height: 74, clipPath: "polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%)", background: "linear-gradient(160deg, #2a2f38, #12151b)", border: "none", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 10px 30px rgba(0,0,0,0.5)" }}>
-            <span style={{ fontSize: 26, fontWeight: 800, color: "#fcd846", fontFamily: "'Space Grotesk', sans-serif" }}>{(projectName || "V").charAt(0).toUpperCase()}</span>
+            <span style={{ fontSize: 26, fontWeight: 800, color: "#818cf8", fontFamily: "'Space Grotesk', sans-serif" }}>{(projectName || "V").charAt(0).toUpperCase()}</span>
           </div>
           <div style={{ fontSize: 12.5, fontWeight: 700, color: "#fff", background: "rgba(16,19,25,0.9)", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 999, padding: "5px 13px", whiteSpace: "nowrap", maxWidth: 220, overflow: "hidden", textOverflow: "ellipsis" }}>{projectName}</div>
         </div>
@@ -137,7 +137,7 @@ export default function MechanicsCanvas({ projectName, messages, quickStarts, on
               key={n.id}
               data-node
               onClick={e => { e.stopPropagation(); setSel(active ? null : i); }}
-              style={{ position: "absolute", left: p.x - 85, top: p.y - 33, width: 170, background: active ? "rgba(20,26,34,0.96)" : "rgba(14,17,23,0.88)", border: active ? "1px solid rgba(252,216,70,0.55)" : "1px dashed rgba(255,255,255,0.18)", borderRadius: 14, padding: "10px 12px", cursor: "pointer", boxShadow: active ? "0 12px 36px rgba(0,0,0,0.5), 0 0 24px rgba(252,216,70,0.12)" : "0 8px 26px rgba(0,0,0,0.45)", transition: "border-color .15s ease, box-shadow .15s ease" }}
+              style={{ position: "absolute", left: p.x - 85, top: p.y - 33, width: 170, background: active ? "rgba(20,26,34,0.96)" : "rgba(14,17,23,0.88)", border: active ? "1px solid rgba(99,102,241,0.55)" : "1px dashed rgba(255,255,255,0.18)", borderRadius: 14, padding: "10px 12px", cursor: "pointer", boxShadow: active ? "0 12px 36px rgba(0,0,0,0.5), 0 0 24px rgba(99,102,241,0.12)" : "0 8px 26px rgba(0,0,0,0.45)", transition: "border-color .15s ease, box-shadow .15s ease" }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                 <span style={{ width: 30, height: 30, borderRadius: 9, background: `${n.color}1f`, border: `1px solid ${n.color}44`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>

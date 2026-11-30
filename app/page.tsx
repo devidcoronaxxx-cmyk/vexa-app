@@ -5,7 +5,7 @@ import { useTheme } from "@/app/components/ThemeProvider";
 import Link from "next/link";
 import config from "@/site.config.json";
 
-const SERIF = "Georgia, 'Times New Roman', serif";
+const SERIF = "'Space Grotesk', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
 const SANS = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
 
 
@@ -57,7 +57,7 @@ function Check({ yes }: { yes: boolean }) {
       {yes ? (
         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
       ) : (
-        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#c9c6b8" strokeWidth="3" strokeLinecap="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#c3c8d6" strokeWidth="3" strokeLinecap="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
       )}
     </span>
   );
@@ -81,9 +81,9 @@ export default function HomePage() {
   return (
     <div style={{ background: CREAM, color: INK, fontFamily: SANS, minHeight: "100vh" }}>
       <style>{`
-        ::selection { background: rgba(188,91,40,0.2); }
+        ::selection { background: rgba(99,102,241,0.18); }
         .cl-link:hover { color: ${INK} !important; }
-        .cl-btn-dark:hover { background: #000 !important; }
+        .cl-btn-dark:hover { background: #4338ca !important; box-shadow: 0 10px 30px rgba(99,102,241,0.35); }
         .cl-btn-line:hover { border-color: ${INK} !important; }
         .cl-card:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(26, 31, 46,0.10) !important; }
         .cl-faq-a { max-height: 0; overflow: hidden; opacity: 0; transition: max-height .28s ease, opacity .2s ease, padding .2s ease; }
@@ -94,7 +94,7 @@ export default function HomePage() {
       `}</style>
 
       {/* NAV */}
-      <header style={{ position: "sticky", top: 0, zIndex: 50, background: "rgba(243,241,234,0.88)", backdropFilter: "blur(14px)", borderBottom: `1px solid ${LINE}` }}>
+      <header style={{ position: "sticky", top: 0, zIndex: 50, background: "rgba(255,255,255,0.82)", backdropFilter: "blur(14px)", borderBottom: `1px solid ${LINE}` }}>
         <div style={{ maxWidth: 1120, margin: "0 auto", padding: "0 24px", height: 62, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <Link href="/" style={{ display: "flex", alignItems: "center", gap: 9, textDecoration: "none" }}>
             <img src="/icons/vexa-mark-navy.png" alt="Vexa" width={26} height={26} style={{ objectFit: "contain" }} />
@@ -109,7 +109,7 @@ export default function HomePage() {
             <button type="button" onClick={toggle} aria-label="Toggle theme" suppressHydrationWarning style={{ width: 36, height: 36, borderRadius: "50%", border: "1px solid #d1d5db", background: "transparent", cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center", color: "#1a1f2e", marginRight: 8 }}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
         </button>
-        <a href="/download" className="cl-btn-dark" style={{ fontSize: 13.5, fontWeight: 700, color: "#fff", background: INK, textDecoration: "none", padding: "10px 20px", borderRadius: 999, transition: "background .15s" }}>Download</a>
+        <a href="/download" className="cl-btn-dark" style={{ fontSize: 13.5, fontWeight: 700, color: "#fff", background: "linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)", boxShadow: "0 6px 20px rgba(99,102,241,0.30)", textDecoration: "none", padding: "10px 20px", borderRadius: 999, transition: "background .15s" }}>Download</a>
             <button type="button" onClick={() => setMenu(m => !m)} style={{ display: "none", background: "none", border: `1px solid ${LINE}`, borderRadius: 9, width: 36, height: 36, cursor: "pointer", fontSize: 16, color: INK }} className="cl-burger">≡</button>
           </div>
         </div>
@@ -124,24 +124,24 @@ export default function HomePage() {
       </header>
 
       {/* HERO */}
-      <section style={{ maxWidth: 1120, margin: "0 auto", padding: "clamp(72px,10vw,130px) 24px clamp(48px,6vw,72px)", textAlign: "center" }}>
+      <section style={{ position: "relative", maxWidth: 1120, margin: "0 auto", padding: "clamp(72px,10vw,130px) 24px clamp(48px,6vw,72px)", textAlign: "center", background: "radial-gradient(680px 340px at 50% 0%, rgba(99,102,241,0.08), transparent 70%)" }}>
         <div className="cl-in" style={{ display: "inline-block", fontSize: 12.5, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: ACCENT, border: `1px solid ${ACCENT}55`, background: "#fff", padding: "7px 16px", borderRadius: 999, marginBottom: 26 }}>
           Gratis · Modelli locali · Team AI
         </div>
-        <h1 className="cl-in cl-in-1" style={{ fontFamily: SERIF, fontWeight: 400, fontSize: "clamp(42px,6.4vw,76px)", lineHeight: 1.06, letterSpacing: "-0.02em", margin: "0 0 22px", color: INK }}>
+        <h1 className="cl-in cl-in-1" style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(42px,6.4vw,76px)", lineHeight: 1.04, letterSpacing: "-0.04em", margin: "0 0 22px", background: "linear-gradient(160deg, #131a2e 20%, #4f46e5 100%)", WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent", color: INK }}>
           Costruisci giochi Roblox<br />con le parole.
         </h1>
         <p className="cl-in cl-in-2" style={{ fontSize: "clamp(16px,2.4vw,19px)", color: MUTED, lineHeight: 1.65, maxWidth: 620, margin: "0 auto 34px" }}>
           Descrivi cosa vuoi — un combat system, un tycoon, una spada 3D. Il team Vexa (Qwen + Hunyuan3D + Stable Audio + Kimodo) scrive codice, mesh, animazioni, VFX e audio pronti per Studio.
         </p>
         <div className="cl-in cl-in-3" style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-          <a href="/download" className="cl-btn-dark" style={{ fontSize: 15, fontWeight: 700, color: "#fff", background: INK, textDecoration: "none", padding: "15px 32px", borderRadius: 999, transition: "background .15s" }}>Download</a>
-        <a href="#how" className="cl-btn-line" style={{ fontSize: 15, fontWeight: 700, color: INK, background: "transparent", border: `1.5px solid #d8d5c8`, textDecoration: "none", padding: "14px 30px", borderRadius: 999, transition: "border-color .15s" }}>Come funziona</a>
+          <a href="/download" className="cl-btn-dark" style={{ fontSize: 15, fontWeight: 700, color: "#fff", background: "linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)", boxShadow: "0 6px 20px rgba(99,102,241,0.30)", textDecoration: "none", padding: "15px 32px", borderRadius: 999, transition: "background .15s" }}>Download</a>
+        <a href="#how" className="cl-btn-line" style={{ fontSize: 15, fontWeight: 700, color: INK, background: "transparent", border: `1.5px solid #d5dae8`, textDecoration: "none", padding: "14px 30px", borderRadius: 999, transition: "border-color .15s" }}>Come funziona</a>
         </div>
         <div style={{ display: "flex", gap: 0, justifyContent: "center", flexWrap: "wrap", marginTop: 56, borderTop: `1px solid ${LINE}`, maxWidth: 760, marginLeft: "auto", marginRight: "auto" }}>
           {stats.map((s, i) => (
             <div key={i} style={{ flex: "1 1 140px", padding: "22px 12px", borderLeft: i > 0 ? `1px solid ${LINE}` : "none" }}>
-              <div style={{ fontFamily: SERIF, fontSize: 28, color: INK }}>{s.value}</div>
+              <div style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 28, color: INK }}>{s.value}</div>
               <div style={{ fontSize: 12.5, color: MUTED, marginTop: 4 }}>{s.label}</div>
             </div>
           ))}
@@ -151,7 +151,7 @@ export default function HomePage() {
       {/* BUILD */}
       <section id="build" style={{ maxWidth: 1120, margin: "0 auto", padding: "clamp(48px,6vw,80px) 24px", scrollMarginTop: 70 }}>
         <div style={{ fontSize: 12.5, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: ACCENT, marginBottom: 12 }}>Cosa costruisce</div>
-        <h2 style={{ fontFamily: SERIF, fontWeight: 400, fontSize: "clamp(30px,4vw,44px)", letterSpacing: "-0.015em", margin: "0 0 12px" }}>Tutto il gioco, non solo snippet.</h2>
+        <h2 style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(30px,4vw,44px)", letterSpacing: "-0.015em", margin: "0 0 12px" }}>Tutto il gioco, non solo snippet.</h2>
         <p style={{ fontSize: 16, color: MUTED, lineHeight: 1.65, maxWidth: 560, margin: "0 0 36px" }}>Sistemi completi multi-script, con le parti che si parlano: la mesh vera dentro le animazioni, gli effetti sui suoni giusti.</p>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: 14 }}>
           {BUILDS.map(b => (
@@ -165,14 +165,14 @@ export default function HomePage() {
       </section>
 
       {/* HOW */}
-      <section id="how" style={{ borderTop: `1px solid ${LINE}`, borderBottom: `1px solid ${LINE}`, background: "#eceade" }}>
+      <section id="how" style={{ borderTop: `1px solid ${LINE}`, borderBottom: `1px solid ${LINE}`, background: "#f5f7ff" }}>
         <div style={{ maxWidth: 1120, margin: "0 auto", padding: "clamp(48px,6vw,80px) 24px" }}>
           <div style={{ fontSize: 12.5, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: ACCENT, marginBottom: 12 }}>Come funziona</div>
-          <h2 style={{ fontFamily: SERIF, fontWeight: 400, fontSize: "clamp(30px,4vw,44px)", letterSpacing: "-0.015em", margin: "0 0 36px" }}>Dall&apos;idea al gioco in un minuto.</h2>
+          <h2 style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(30px,4vw,44px)", letterSpacing: "-0.015em", margin: "0 0 36px" }}>Dall&apos;idea al gioco in un minuto.</h2>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 0 }}>
             {STEPS.map((s, i) => (
               <div key={i} style={{ padding: "8px 28px 8px 0", borderLeft: i > 0 ? `1px solid ${LINE}` : "none", paddingLeft: i > 0 ? 28 : 0 }}>
-                <div style={{ fontFamily: SERIF, fontSize: 15, color: ACCENT, marginBottom: 10 }}>{s.num}</div>
+                <div style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 15, color: ACCENT, marginBottom: 10 }}>{s.num}</div>
                 <div style={{ fontSize: 17, fontWeight: 700, marginBottom: 8, letterSpacing: "-0.01em" }}>{s.title}</div>
                 <div style={{ fontSize: 14.5, color: MUTED, lineHeight: 1.65 }}>{s.desc}</div>
               </div>
@@ -184,9 +184,9 @@ export default function HomePage() {
       {/* WHY */}
       <section id="why" style={{ maxWidth: 760, margin: "0 auto", padding: "clamp(48px,6vw,80px) 24px", scrollMarginTop: 70 }}>
         <div style={{ fontSize: 12.5, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: ACCENT, marginBottom: 12, textAlign: "center" }}>Perché Vexa</div>
-        <h2 style={{ fontFamily: SERIF, fontWeight: 400, fontSize: "clamp(30px,4vw,44px)", letterSpacing: "-0.015em", margin: "0 0 36px", textAlign: "center" }}>Meglio dell&apos;Assistant di Studio.</h2>
+        <h2 style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(30px,4vw,44px)", letterSpacing: "-0.015em", margin: "0 0 36px", textAlign: "center" }}>Meglio dell&apos;Assistant di Studio.</h2>
         <div style={{ background: CARD, border: `1px solid ${LINE}`, borderRadius: 18, overflow: "hidden" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 90px 110px", padding: "13px 20px", borderBottom: `1px solid ${LINE}`, background: "#f6f4ec" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 90px 110px", padding: "13px 20px", borderBottom: `1px solid ${LINE}`, background: "#f5f7ff" }}>
             <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: MUTED }}>Funzione</span>
             <span style={{ fontSize: 12.5, fontWeight: 800, color: INK, textAlign: "center" }}>Vexa</span>
             <span style={{ fontSize: 12.5, fontWeight: 500, color: MUTED, textAlign: "center" }}>Assistant</span>
@@ -204,7 +204,7 @@ export default function HomePage() {
       {/* FEATURES */}
       <section style={{ maxWidth: 1120, margin: "0 auto", padding: "0 24px clamp(48px,6vw,80px)" }}>
         <div style={{ fontSize: 12.5, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: ACCENT, marginBottom: 12, textAlign: "center" }}>Uno strumento · Tutto</div>
-        <h2 style={{ fontFamily: SERIF, fontWeight: 400, fontSize: "clamp(30px,4vw,44px)", letterSpacing: "-0.015em", margin: "0 0 36px", textAlign: "center" }}>Tutto per costruire più in fretta.</h2>
+        <h2 style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(30px,4vw,44px)", letterSpacing: "-0.015em", margin: "0 0 36px", textAlign: "center" }}>Tutto per costruire più in fretta.</h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: 14 }}>
           {features.map((f, i) => (
             <div key={i} className="cl-card" style={{ background: CARD, border: `1px solid ${LINE}`, borderRadius: 16, padding: "24px 22px", transition: "transform .2s, box-shadow .2s" }}>
@@ -218,7 +218,7 @@ export default function HomePage() {
       {/* FAQ */}
       <section id="faq" style={{ maxWidth: 700, margin: "0 auto", padding: "0 24px clamp(56px,7vw,88px)", scrollMarginTop: 70 }}>
         <div style={{ fontSize: 12.5, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: ACCENT, marginBottom: 12, textAlign: "center" }}>FAQ</div>
-        <h2 style={{ fontFamily: SERIF, fontWeight: 400, fontSize: "clamp(30px,4vw,44px)", letterSpacing: "-0.015em", margin: "0 0 32px", textAlign: "center" }}>Domande e risposte.</h2>
+        <h2 style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(30px,4vw,44px)", letterSpacing: "-0.015em", margin: "0 0 32px", textAlign: "center" }}>Domande e risposte.</h2>
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           {FAQS.map((f, i) => {
             const isOpen = open === i;
@@ -239,10 +239,10 @@ export default function HomePage() {
 
       {/* CTA */}
       <section style={{ maxWidth: 1120, margin: "0 auto", padding: "0 24px clamp(64px,8vw,100px)" }}>
-        <div style={{ background: INK, color: "#fff", borderRadius: 24, padding: "clamp(44px,6vw,72px) clamp(28px,5vw,56px)", textAlign: "center" }}>
-          <h2 style={{ fontFamily: SERIF, fontWeight: 400, fontSize: "clamp(32px,4.6vw,52px)", letterSpacing: "-0.015em", margin: "0 0 14px" }}>Pronto a costruire?</h2>
+        <div style={{ background: "linear-gradient(135deg, #4f46e5 0%, #6366f1 55%, #4338ca 100%)", color: "#fff", borderRadius: 24, padding: "clamp(44px,6vw,72px) clamp(28px,5vw,56px)", textAlign: "center" }}>
+          <h2 style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(32px,4.6vw,52px)", letterSpacing: "-0.015em", margin: "0 0 14px" }}>Pronto a costruire?</h2>
           <p style={{ fontSize: 16, color: "rgba(255,255,255,0.6)", margin: "0 0 32px" }}>Scarica Vexa e genera il tuo primo sistema oggi.</p>
-          <a href="/download" style={{ display: "inline-block", fontSize: 15, fontWeight: 700, color: INK, background: "#f5f3ec", textDecoration: "none", padding: "15px 36px", borderRadius: 999 }}>Download per Windows</a>
+          <a href="/download" style={{ display: "inline-block", fontSize: 15, fontWeight: 700, color: "#4f46e5", background: "#ffffff", textDecoration: "none", padding: "15px 36px", borderRadius: 999, boxShadow: "0 10px 30px rgba(0,0,0,0.22)" }}>Download per Windows</a>
           <p style={{ marginTop: 16, fontSize: 12.5, color: "rgba(255,255,255,0.45)" }}>Gratis · I modelli si installano da soli</p>
         </div>
       </section>

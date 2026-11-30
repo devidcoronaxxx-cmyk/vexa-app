@@ -70,9 +70,9 @@ function getTypeColors(type: NoticeType) {
       };
     default:
       return {
-        bg: "rgba(252,216,70,0.14)",
-        border: "rgba(252,216,70,0.28)",
-        iconBg: "linear-gradient(135deg, #fcd846, #fcd846)",
+        bg: "rgba(99,102,241,0.14)",
+        border: "rgba(99,102,241,0.28)",
+        iconBg: "linear-gradient(135deg, #818cf8, #818cf8)",
         icon: "bi-info-lg",
       };
   }

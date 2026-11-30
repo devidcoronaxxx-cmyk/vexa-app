@@ -87,7 +87,7 @@ function ConfirmBanner({
           onChange={e => setTyped(e.target.value)}
           placeholder={phrase}
           autoFocus
-          style={{ width: "100%", height: 36, background: "rgba(255,255,255,.045)", borderRadius: 9, padding: "0 12px", fontSize: 13, color: "#e8e9ec", fontFamily: "inherit", outline: "none", boxSizing: "border-box", transition: "border-color .15s", border: `1px solid ${typed.length > 0 ? (match ? "rgba(252,216,70,0.45)" : "rgba(239,68,68,0.4)") : "rgba(255,255,255,.09)"}` }}
+          style={{ width: "100%", height: 36, background: "rgba(255,255,255,.045)", borderRadius: 9, padding: "0 12px", fontSize: 13, color: "#e8e9ec", fontFamily: "inherit", outline: "none", boxSizing: "border-box", transition: "border-color .15s", border: `1px solid ${typed.length > 0 ? (match ? "rgba(99,102,241,0.45)" : "rgba(239,68,68,0.4)") : "rgba(255,255,255,.09)"}` }}
         />
       </div>
       <div style={{ display: "flex", gap: 8 }}>
@@ -389,7 +389,7 @@ export default function Settings({
                 </div>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <button type="button" onClick={save} disabled={saving} style={{ display: "flex", alignItems: "center", gap: 6, padding: "9px 18px", background: "linear-gradient(135deg, #fcd846 0%, #fcd846 50%, #ffe98a 100%)", color: "#060810", border: "none", borderRadius: 11, fontSize: 14, fontWeight: 700, cursor: saving ? "not-allowed" : "pointer", opacity: saving ? 0.6 : 1, fontFamily: "inherit", boxShadow: "0 6px 20px rgba(252,216,70,0.35)", transition: "opacity .2s, transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .2s" }}>
+                <button type="button" onClick={save} disabled={saving} style={{ display: "flex", alignItems: "center", gap: 6, padding: "9px 18px", background: "linear-gradient(135deg, #818cf8 0%, #818cf8 50%, #a5b4fc 100%)", color: "#060810", border: "none", borderRadius: 11, fontSize: 14, fontWeight: 700, cursor: saving ? "not-allowed" : "pointer", opacity: saving ? 0.6 : 1, fontFamily: "inherit", boxShadow: "0 6px 20px rgba(99,102,241,0.35)", transition: "opacity .2s, transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .2s" }}>
                   {saving ? <div style={{ width: 14, height: 14, borderRadius: "50%", border: "2px solid rgba(255,255,255,.3)", borderTopColor: "#fff", animation: "gSpin .7s linear infinite" }} /> : <><i className="bi bi-check-lg" style={{ fontSize: 13 }} />{i18n.t("common.save")}</>}
                 </button>
                 {saveMsg && <span style={{ fontSize: 12, color: saveMsg === i18n.t("common.failed") ? "#fc8181" : "rgba(255,255,255,.38)", animation: "gFadeIn .2s ease" }}>{saveMsg}</span>}

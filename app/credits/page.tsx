@@ -3,7 +3,7 @@
 import { Navbar } from "../components/navbar"
 import { Footer } from "../components/footer"
 
-const SERIF = "Georgia, 'Times New Roman', serif"
+const SERIF = "'Space Grotesk', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 const SANS = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 const INK = "#1a1f2e"
 const CREAM = "#ffffff"
@@ -19,7 +19,7 @@ export default function CreditsPage() {
         padding: "clamp(100px,14vw,160px) clamp(18px,5vw,24px) clamp(60px,8vw,96px)",
         textAlign: "center",
       }}>
-        <h1 style={{ fontFamily: SERIF, fontWeight: 400, fontSize: "clamp(40px,7vw,58px)", marginBottom: 12, color: INK }}>
+        <h1 style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(40px,7vw,58px)", marginBottom: 12, color: INK }}>
           Credits
         </h1>
         <p style={{ fontSize: 14, color: "rgba(26, 31, 46,0.55)", marginBottom: 40, maxWidth: 400, lineHeight: 1.6 }}>

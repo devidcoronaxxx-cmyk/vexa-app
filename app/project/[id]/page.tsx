@@ -335,12 +335,12 @@ function highlightLua(code: string) {
 
 const G = {
   fill: "rgba(255,255,255,0.04)", fillHover: "rgba(255,255,255,0.08)",
-  border: "rgba(252,216,70,0.14)", borderHover: "rgba(252,216,70,0.35)",
+  border: "rgba(99,102,241,0.14)", borderHover: "rgba(99,102,241,0.35)",
   blur: "blur(20px) saturate(1.5)", blurHeavy: "blur(40px) saturate(1.8)",
   shadow: "0 4px 24px rgba(0,0,0,0.35)", shadowModal: "0 24px 80px rgba(0,0,0,0.7)",
 }
 const glassPill: Properties = { background: G.fill, backdropFilter: G.blur, WebkitBackdropFilter: G.blur, border: "1px solid " + G.border, boxShadow: "inset 0 1px 0 rgba(255,255,255,0.07)" }
-const glassModal: Properties = { background: "rgba(8,9,12,0.98)", backdropFilter: G.blurHeavy, WebkitBackdropFilter: G.blurHeavy, border: "1px solid rgba(252,216,70,0.16)", boxShadow: ["inset 0 1px 0 rgba(255,255,255,0.08)", G.shadowModal, "0 0 60px rgba(167,139,250,0.08)"].join(", ") }
+const glassModal: Properties = { background: "rgba(8,9,12,0.98)", backdropFilter: G.blurHeavy, WebkitBackdropFilter: G.blurHeavy, border: "1px solid rgba(99,102,241,0.16)", boxShadow: ["inset 0 1px 0 rgba(255,255,255,0.08)", G.shadowModal, "0 0 60px rgba(167,139,250,0.08)"].join(", ") }
 
 type ScriptPreviewScript = { name: string; type: string; parent: string; code: string }
 
@@ -366,8 +366,8 @@ function ScriptPreviewModal({ script, onClose, isMobile }: { script: ScriptPrevi
   return (
     <div style={{ position: "fixed", inset: 0, zIndex: 2000, display: "flex", alignItems: "center", justifyContent: "center", padding: 20, animation: closing ? "fadeOut .26s ease forwards" : "fadeIn .18s ease forwards" }}>
       <button type="button" onClick={close} style={{ position: "absolute", inset: 0, background: "rgba(0,0,0,0.75)", backdropFilter: "blur(24px)", WebkitBackdropFilter: "blur(24px)", border: "none", cursor: "default" }} />
-      <div style={{ position: "relative", width: isMobile ? "calc(100vw - 20px)" : "min(860px, calc(100vw - 40px))", maxHeight: isMobile ? "90vh" : "85vh", background: "#0c0d12", border: "1px solid rgba(252,216,70,0.16)", borderRadius: 22, boxShadow: "0 40px 80px rgba(0,0,0,0.7), 0 0 60px rgba(167,139,250,0.06)", display: "flex", flexDirection: "column", overflow: "hidden", animation: closing ? "scaleOut .26s ease forwards" : "scaleIn .32s cubic-bezier(.16,1,.3,1) forwards" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "16px 16px 14px", borderBottom: "1px solid rgba(252,216,70,0.10)", background: "#0c0d12", flexShrink: 0 }}>
+      <div style={{ position: "relative", width: isMobile ? "calc(100vw - 20px)" : "min(860px, calc(100vw - 40px))", maxHeight: isMobile ? "90vh" : "85vh", background: "#0c0d12", border: "1px solid rgba(99,102,241,0.16)", borderRadius: 22, boxShadow: "0 40px 80px rgba(0,0,0,0.7), 0 0 60px rgba(167,139,250,0.06)", display: "flex", flexDirection: "column", overflow: "hidden", animation: closing ? "scaleOut .26s ease forwards" : "scaleIn .32s cubic-bezier(.16,1,.3,1) forwards" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "16px 16px 14px", borderBottom: "1px solid rgba(99,102,241,0.10)", background: "#0c0d12", flexShrink: 0 }}>
           <img src={getStudioIcon(script.type, 32)} width={32} height={32} alt="" style={{ imageRendering: "pixelated", flexShrink: 0 }} />
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontSize: 15, fontWeight: 700, color: "#c9cbd4", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{script.name || "Unnamed"}</div>
@@ -381,12 +381,12 @@ function ScriptPreviewModal({ script, onClose, isMobile }: { script: ScriptPrevi
           </button>
         </div>
         <div style={{ display: "flex", flex: 1, overflow: "auto", fontFamily: "'Fira Mono', 'JetBrains Mono', monospace", fontSize: 13, lineHeight: 1.65, background: "#0c0d12" }}>
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", padding: "16px 12px 16px 16px", color: "#3e4252", userSelect: "none", flexShrink: 0, borderRight: "1px solid rgba(252,216,70,0.08)", minWidth: 48 }}>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", padding: "16px 12px 16px 16px", color: "#3e4252", userSelect: "none", flexShrink: 0, borderRight: "1px solid rgba(99,102,241,0.08)", minWidth: 48 }}>
             {(script.code || "").split("\n").map((_, idx) => <div key={idx} style={{ fontSize: 12, lineHeight: "1.65", color: "#3e4252" }}>{idx + 1}</div>)}
           </div>
           <pre style={{ flex: 1, padding: "16px 20px", margin: 0, whiteSpace: "pre", color: "#c9cbd4", overflow: "visible", background: "transparent" }} dangerouslySetInnerHTML={{ __html: highlighted }} />
         </div>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 16px", borderTop: "1px solid rgba(252,216,70,0.10)", flexShrink: 0, background: "#0c0d12" }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 16px", borderTop: "1px solid rgba(99,102,241,0.10)", flexShrink: 0, background: "#0c0d12" }}>
           <span style={{ fontSize: 12, color: "#5a5e6e", fontFamily: "monospace" }}>{(script.code || "").split("\n").length} lines</span>
         </div>
       </div>
@@ -399,10 +399,10 @@ function ThinkingPill({ steps }: { steps: GenerationStep[] }) {
   const allDone = steps.length > 0 && steps.every(s => s.status === "done" || s.status === "error")
   const label = allDone ? "Done" : running?.label ?? steps[0]?.label ?? "Thinking…"
   return (
-    <div style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "8px 15px", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(252,216,70,0.18)", borderRadius: 100, animation: "pillAppear .35s cubic-bezier(.16,1,.3,1) both", boxShadow: "0 0 24px rgba(252,216,70,0.05)" }}>
+    <div style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "8px 15px", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(99,102,241,0.18)", borderRadius: 100, animation: "pillAppear .35s cubic-bezier(.16,1,.3,1) both", boxShadow: "0 0 24px rgba(99,102,241,0.05)" }}>
       {allDone
-        ? <svg width="15" height="15" viewBox="0 0 15 15" fill="none" style={{ flexShrink: 0, animation: "checkPop .3s cubic-bezier(.34,1.56,.64,1) both" }}><circle cx="7.5" cy="7.5" r="6.5" stroke="rgba(252,216,70,0.25)" strokeWidth="1.5" /><path d="M4.5 7.5l2 2 4-4" stroke="#6366f1" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        : <div style={{ width: 15, height: 15, borderRadius: "50%", border: "1.5px solid rgba(252,216,70,0.15)", borderTopColor: "#6366f1", animation: "spin .65s linear infinite", flexShrink: 0 }} />
+        ? <svg width="15" height="15" viewBox="0 0 15 15" fill="none" style={{ flexShrink: 0, animation: "checkPop .3s cubic-bezier(.34,1.56,.64,1) both" }}><circle cx="7.5" cy="7.5" r="6.5" stroke="rgba(99,102,241,0.25)" strokeWidth="1.5" /><path d="M4.5 7.5l2 2 4-4" stroke="#6366f1" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        : <div style={{ width: 15, height: 15, borderRadius: "50%", border: "1.5px solid rgba(99,102,241,0.15)", borderTopColor: "#6366f1", animation: "spin .65s linear infinite", flexShrink: 0 }} />
       }
       <span style={{ fontSize: 13, fontWeight: 500, color: allDone ? "rgba(255,255,255,0.3)" : "rgba(255,255,255,0.72)", whiteSpace: "nowrap", transition: "color .3s ease" }}>{label}</span>
     </div>
@@ -435,13 +435,13 @@ function CinematicTimeline({ cin }: { cin: CinematicData }) {
   const pct = (t: number) => Math.min(100, Math.max(0, (t / duration) * 100))
   return (
     <div style={{ position: "relative", height: 58, marginTop: 10, borderRadius: 10, background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)", overflow: "hidden" }}>
-      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(167,139,250,0.05), rgba(125,211,252,0.05))" }} />
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(167,139,250,0.05), rgba(99,102,241,0.05))" }} />
       {shots.map((s, i) => {
         const left = pct(s.time || 0)
         const w = Math.max(2, pct((s.duration || 1) + (s.time || 0)) - left)
         return (
           <div key={"s" + i} title={`shot ${i + 1} · ${(s.time || 0).toFixed(1)}s + ${(s.duration || 0).toFixed(1)}s${s.orbit ? " · orbit" : ""}${s.cut ? " · cut" : ""}`}
-            style={{ position: "absolute", top: 4, left: `${left}%`, width: `${w}%`, height: 20, borderRadius: 5, background: s.cut ? "rgba(251,113,133,0.8)" : "linear-gradient(135deg, rgba(167,139,250,0.9), rgba(125,211,252,0.9))", opacity: 0.85, boxShadow: "0 0 12px rgba(167,139,250,0.25)" }} />
+            style={{ position: "absolute", top: 4, left: `${left}%`, width: `${w}%`, height: 20, borderRadius: 5, background: s.cut ? "rgba(251,113,133,0.8)" : "linear-gradient(135deg, rgba(167,139,250,0.9), rgba(99,102,241,0.9))", opacity: 0.85, boxShadow: "0 0 12px rgba(167,139,250,0.25)" }} />
         )
       })}
       {slowmo.map((sm, i) => {
@@ -481,7 +481,7 @@ function CinematicCard({ cin, index }: { cin: CinematicData; index: number }) {
   const events = cin.events || []
   const hitstops = slowmo.filter(s => (s.timescale || 1) < 0.1)
   const chips: { icon: string; label: string; color: string }[] = []
-  if (shots.length) chips.push({ icon: "bi-camera-video", label: `${shots.length} shots`, color: "#a78bfa" })
+  if (shots.length) chips.push({ icon: "bi-camera-video", label: `${shots.length} shots`, color: "#a5b4fc" })
   if (vfx.length) chips.push({ icon: "bi-lightning-charge-fill", label: `${vfx.length} vfx`, color: "#c084fc" })
   if (sounds.length) chips.push({ icon: "bi-soundwave", label: `${sounds.length} sounds`, color: "#4ecdc4" })
   if (slowmo.length) chips.push({ icon: "bi-stopwatch", label: `${slowmo.length} slowmo`, color: "#fbbf24" })
@@ -493,12 +493,12 @@ function CinematicCard({ cin, index }: { cin: CinematicData; index: number }) {
     <div style={{ marginBottom: 14, background: "rgba(255,255,255,0.025)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 14, overflow: "hidden", animation: `fadeSlideUp .3s ${index * 0.05}s cubic-bezier(.16,1,.3,1) both` }}>
       <button type="button" onClick={() => setOpen(v => !v)} style={{ width: "100%", display: "flex", alignItems: "flex-start", gap: 10, padding: "12px 14px", background: "transparent", border: "none", cursor: "pointer", fontFamily: "inherit", textAlign: "left", color: "inherit" }}>
         <div style={{ width: 28, height: 28, borderRadius: 9, flexShrink: 0, background: "rgba(167,139,250,0.12)", border: "1px solid rgba(167,139,250,0.25)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <i className="bi bi-film" style={{ fontSize: 13, color: "#c4b5fd" }} />
+          <i className="bi bi-film" style={{ fontSize: 13, color: "#a5b4fc" }} />
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 7, flexWrap: "wrap" }}>
             <span style={{ fontSize: 14, fontWeight: 700, color: "#e8e9ec", letterSpacing: "-0.01em" }}>{cin.name || "Scene"}</span>
-            <span style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", color: trigger === "remote" ? "#7dd3fc" : "#6366f1", background: trigger === "remote" ? "rgba(125,211,252,0.10)" : "rgba(252,216,70,0.10)", border: `1px solid ${trigger === "remote" ? "rgba(125,211,252,0.28)" : "rgba(252,216,70,0.25)"}`, borderRadius: 6, padding: "2px 7px" }}>{trigger}</span>
+            <span style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", color: trigger === "remote" ? "#7dd3fc" : "#6366f1", background: trigger === "remote" ? "rgba(99,102,241,0.10)" : "rgba(99,102,241,0.10)", border: `1px solid ${trigger === "remote" ? "rgba(99,102,241,0.28)" : "rgba(99,102,241,0.25)"}`, borderRadius: 6, padding: "2px 7px" }}>{trigger}</span>
             {cin.loop === true && <span style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", color: "#fbbf24", background: "rgba(251,191,36,0.10)", border: "1px solid rgba(251,191,36,0.28)", borderRadius: 6, padding: "2px 7px" }}>loop</span>}
             {hitstops.length > 0 && <span style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", color: "#fc8181", background: "rgba(252,129,129,0.10)", border: "1px solid rgba(252,129,129,0.28)", borderRadius: 6, padding: "2px 7px" }}>hitstop</span>}
             <span style={{ fontSize: 11, color: "rgba(255,255,255,0.35)", fontVariantNumeric: "tabular-nums" }}>{(cin.duration || 0).toFixed(1)}s</span>
@@ -532,7 +532,7 @@ function CinematicCard({ cin, index }: { cin: CinematicData; index: number }) {
                 <span style={{ color: "rgba(255,255,255,0.55)", fontVariantNumeric: "tabular-nums" }}>{s.time?.toFixed(1)}s → {(s.duration || 0).toFixed(1)}s</span>
                 {s.fov != null && <span style={{ color: "rgba(255,255,255,0.4)", fontVariantNumeric: "tabular-nums" }}>fov {s.fov}</span>}
                 {s.ease && <span style={{ color: "rgba(255,255,255,0.4)" }}>{s.ease}</span>}
-                {tags.map((t, j) => <span key={j} style={{ color: "#c4b5fd", fontSize: 11 }}>{t}</span>)}
+                {tags.map((t, j) => <span key={j} style={{ color: "#a5b4fc", fontSize: 11 }}>{t}</span>)}
               </div>
             )
           })}
@@ -798,13 +798,13 @@ function MessageBubble({ msg, isMobile, qaHistory = [], onSuggestionClick, onCla
   const [displayedSuggestions] = useState(() => getRandomN(suggestions, 3))
 
   const REQ_BADGES: Record<string, { label: string; icon: string; grad: string; tint: string }> = {
-    vfx:       { label: "VFX & Particles", icon: "bi-activity",        grad: "linear-gradient(135deg, #a78bfa, #6366f1)", tint: "rgba(167,139,250,0.10)" },
-    model3d:   { label: "3D Model",        icon: "bi-box-seam",         grad: "linear-gradient(135deg, #6366f1, #a78bfa)", tint: "rgba(252,216,70,0.10)" },
-    animation: { label: "Animation",       icon: "bi-person-arms-up",   grad: "linear-gradient(135deg, #c4b5fd, #6366f1)", tint: "rgba(196,181,253,0.10)" },
-    sound:     { label: "Sound & Music",   icon: "bi-music-note-beamed", grad: "linear-gradient(135deg, #7dd3fc, #a78bfa)", tint: "rgba(125,211,252,0.10)" },
-    cinematic: { label: "Cinematic",       icon: "bi-film",             grad: "linear-gradient(135deg, #c4b5fd, #7dd3fc)", tint: "rgba(196,181,253,0.10)" },
-    plan:      { label: "Plan",            icon: "bi-diagram-3",        grad: "linear-gradient(135deg, #6366f1, #6366f1)", tint: "rgba(252,216,70,0.10)" },
-    scripting: { label: "System",          icon: "bi-code-slash",       grad: "linear-gradient(135deg, #a78bfa, #9d8bff)", tint: "rgba(167,139,250,0.10)" },
+    vfx:       { label: "VFX & Particles", icon: "bi-activity",        grad: "linear-gradient(135deg, #a5b4fc, #6366f1)", tint: "rgba(167,139,250,0.10)" },
+    model3d:   { label: "3D Model",        icon: "bi-box-seam",         grad: "linear-gradient(135deg, #6366f1, #a5b4fc)", tint: "rgba(99,102,241,0.10)" },
+    animation: { label: "Animation",       icon: "bi-person-arms-up",   grad: "linear-gradient(135deg, #a5b4fc, #6366f1)", tint: "rgba(196,181,253,0.10)" },
+    sound:     { label: "Sound & Music",   icon: "bi-music-note-beamed", grad: "linear-gradient(135deg, #7dd3fc, #a5b4fc)", tint: "rgba(99,102,241,0.10)" },
+    cinematic: { label: "Cinematic",       icon: "bi-film",             grad: "linear-gradient(135deg, #a5b4fc, #7dd3fc)", tint: "rgba(196,181,253,0.10)" },
+    plan:      { label: "Plan",            icon: "bi-diagram-3",        grad: "linear-gradient(135deg, #6366f1, #6366f1)", tint: "rgba(99,102,241,0.10)" },
+    scripting: { label: "System",          icon: "bi-code-slash",       grad: "linear-gradient(135deg, #a5b4fc, #9d8bff)", tint: "rgba(167,139,250,0.10)" },
   }
   const reqBadge = REQ_BADGES[data.__eff_type || data.__reqType || ""]
 
@@ -813,7 +813,7 @@ function MessageBubble({ msg, isMobile, qaHistory = [], onSuggestionClick, onCla
     if (qa) {
     return (
       <div style={{ display: "flex", justifyContent: "flex-end", animation: `msgInRight .4s ${staggerDelay}s cubic-bezier(.16,1,.3,1) both` }}>
-        <div style={{ maxWidth: isMobile ? "88%" : "72%", background: "#2f2e2b", border: "1px solid #3a3936", borderRadius: 14, padding: "12px 16px" }}>
+        <div style={{ maxWidth: isMobile ? "88%" : "72%", background: "linear-gradient(135deg, rgba(99,102,241,0.16) 0%, rgba(99,102,241,0.06) 100%)", border: "1px solid rgba(99,102,241,0.22)", borderRadius: 16, padding: "12px 16px" }}>
             {qa.map((pair, i) => (
               <div key={i} style={{ marginBottom: i < qa.length - 1 ? 12 : 0 }}>
                 <div style={{ display: "flex", gap: 8, alignItems: "baseline" }}>
@@ -832,7 +832,7 @@ function MessageBubble({ msg, isMobile, qaHistory = [], onSuggestionClick, onCla
     }
     return (
       <div style={{ display: "flex", justifyContent: "flex-end", animation: `msgInRight .4s ${staggerDelay}s cubic-bezier(.16,1,.3,1) both` }}>
-        <div style={{ maxWidth: isMobile ? "88%" : "72%", background: "#2f2e2b", border: "1px solid #3a3936", borderRadius: 14, padding: "11px 16px", fontSize: 14, lineHeight: 1.65, color: "#f0efea", fontWeight: 400, wordBreak: "break-word" }}>
+        <div style={{ maxWidth: isMobile ? "88%" : "72%", background: "linear-gradient(135deg, rgba(99,102,241,0.16) 0%, rgba(99,102,241,0.06) 100%)", border: "1px solid rgba(99,102,241,0.22)", borderRadius: 16, padding: "11px 16px", fontSize: 14, lineHeight: 1.65, color: "#eef0f7", fontWeight: 400, wordBreak: "break-word" }}>
           {msg.content}
         </div>
       </div>
@@ -993,7 +993,7 @@ function MessageBubble({ msg, isMobile, qaHistory = [], onSuggestionClick, onCla
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 7 }}>
                   {animations.map((a, i) => (
                     <div key={i} style={{ display: "inline-flex", alignItems: "center", gap: 7, padding: "5px 11px", ...glassPill, borderRadius: 9, fontSize: 12, animation: `chipPop .3s ${i * 0.05}s cubic-bezier(.34,1.56,.64,1) both` }}>
-                      <i className="bi bi-person-arms-up" style={{ fontSize: 12, color: "#c4b5fd" }} />
+                      <i className="bi bi-person-arms-up" style={{ fontSize: 12, color: "#a5b4fc" }} />
                       <span style={{ color: "#c9cbd4" }}>{a.name || "Unnamed"}</span>
                       <span style={{ color: "rgba(255,255,255,0.28)", fontSize: 11 }}>{a.loop === true ? "loop" : "once"}</span>
                     </div>
@@ -1063,7 +1063,7 @@ function MessageBubble({ msg, isMobile, qaHistory = [], onSuggestionClick, onCla
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                   {displayedSuggestions.map((s, i) => (
-                    <button key={i} type="button" onClick={() => onSuggestionClick?.(s)} className="lm-quest-row" style={{ display: "flex", alignItems: "center", gap: 11, padding: "12px 14px", background: i === 0 ? "rgba(125,211,252,0.06)" : "rgba(255,255,255,0.03)", border: i === 0 ? "1px solid rgba(125,211,252,0.35)" : "1px solid rgba(255,255,255,0.10)", borderRadius: 13, fontSize: 13, fontWeight: 600, cursor: "pointer", color: "rgba(255,255,255,0.85)", fontFamily: "inherit", textAlign: "left", transition: "all .18s ease", animation: `chipPop .3s ${i * 0.06}s cubic-bezier(.34,1.56,.64,1) both` }}>
+                    <button key={i} type="button" onClick={() => onSuggestionClick?.(s)} className="lm-quest-row" style={{ display: "flex", alignItems: "center", gap: 11, padding: "12px 14px", background: i === 0 ? "rgba(99,102,241,0.06)" : "rgba(255,255,255,0.03)", border: i === 0 ? "1px solid rgba(99,102,241,0.35)" : "1px solid rgba(255,255,255,0.10)", borderRadius: 13, fontSize: 13, fontWeight: 600, cursor: "pointer", color: "rgba(255,255,255,0.85)", fontFamily: "inherit", textAlign: "left", transition: "all .18s ease", animation: `chipPop .3s ${i * 0.06}s cubic-bezier(.34,1.56,.64,1) both` }}>
                       <span style={{ width: 30, height: 30, borderRadius: 9, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.10)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                         <i className="bi bi-lightning-charge-fill" style={{ fontSize: 14, color: "rgba(255,255,255,0.75)" }} />
                       </span>
@@ -1121,7 +1121,7 @@ function FeedbackModal({ open, onClose, onSubmit, sending, isMobile }: { open: b
               <textarea value={text} onChange={e => setText(e.target.value.slice(0, 500))} placeholder="The response was off because…" rows={4} autoFocus style={{ width: "100%", background: "rgba(255,255,255,0.045)", border: "1px solid rgba(255,255,255,0.09)", borderRadius: 11, padding: "10px 13px", fontSize: 14, color: "#e8e9ec", outline: "none", resize: "none", fontFamily: "inherit", lineHeight: 1.55, boxSizing: "border-box" }} />
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 10 }}>
                 <span style={{ fontSize: 12, color: "rgba(255,255,255,0.28)" }}>{text.length}/500</span>
-                <button type="button" onClick={submit} disabled={sending || !text.trim()} style={{ display: "flex", alignItems: "center", gap: 6, padding: "8px 16px", background: text.trim() && !sending ? "linear-gradient(135deg, #6366f1 0%, #6366f1 50%, #818cf8 100%)" : "rgba(255,255,255,0.07)", color: text.trim() && !sending ? "#060810" : "rgba(255,255,255,0.25)", border: "none", borderRadius: 10, fontSize: 13, fontWeight: 700, cursor: text.trim() && !sending ? "pointer" : "not-allowed", fontFamily: "inherit", boxShadow: text.trim() && !sending ? "0 4px 16px rgba(252,216,70,0.35)" : "none", transition: "all .18s ease" }}>
+                <button type="button" onClick={submit} disabled={sending || !text.trim()} style={{ display: "flex", alignItems: "center", gap: 6, padding: "8px 16px", background: text.trim() && !sending ? "linear-gradient(135deg, #6366f1 0%, #6366f1 50%, #818cf8 100%)" : "rgba(255,255,255,0.07)", color: text.trim() && !sending ? "#060810" : "rgba(255,255,255,0.25)", border: "none", borderRadius: 10, fontSize: 13, fontWeight: 700, cursor: text.trim() && !sending ? "pointer" : "not-allowed", fontFamily: "inherit", boxShadow: text.trim() && !sending ? "0 4px 16px rgba(99,102,241,0.35)" : "none", transition: "all .18s ease" }}>
                   {sending ? <div style={{ width: 13, height: 13, borderRadius: "50%", border: "2px solid rgba(0,0,0,0.2)", borderTopColor: "#060810", animation: "spin .7s linear infinite" }} /> : <><i className="bi bi-send" style={{ fontSize: 12 }} />Send</>}
                 </button>
               </div>
@@ -1136,8 +1136,8 @@ function FeedbackModal({ open, onClose, onSubmit, sending, isMobile }: { open: b
 function TypingIndicator() {
   return (
     <div style={{ display: "flex", alignItems: "center", paddingTop: 4, animation: "fadeSlideUp .28s cubic-bezier(.16,1,.3,1) both" }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 5, padding: "9px 13px", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(252,216,70,0.18)", borderRadius: 100, boxShadow: "0 0 20px rgba(252,216,70,0.05)" }}>
-        {[0,1,2].map(i => <div key={i} style={{ width: 6, height: 6, borderRadius: "50%", background: i === 1 ? "#a78bfa" : "#6366f1", animation: "typingDot 1.2s ease-in-out infinite", animationDelay: i * 0.18 + "s" }} />)}
+      <div style={{ display: "flex", alignItems: "center", gap: 5, padding: "9px 13px", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(99,102,241,0.18)", borderRadius: 100, boxShadow: "0 0 20px rgba(99,102,241,0.05)" }}>
+        {[0,1,2].map(i => <div key={i} style={{ width: 6, height: 6, borderRadius: "50%", background: i === 1 ? "#a5b4fc" : "#6366f1", animation: "typingDot 1.2s ease-in-out infinite", animationDelay: i * 0.18 + "s" }} />)}
       </div>
     </div>
   )
@@ -1249,7 +1249,7 @@ function ProjectConnectModal({ open, onClose, onConnected }: {
                     Ferma Rojo
                   </button>
                 ) : (
-                  <button type="button" disabled={busy || noApi} onClick={installed ? start : refresh} style={{ flex: 1, padding: "12px 20px", background: installed && !noApi ? "linear-gradient(135deg, #6366f1 0%, #6366f1 50%, #818cf8 100%)" : "rgba(255,255,255,0.07)", color: installed && !noApi ? "#060810" : "rgba(255,255,255,.75)", border: installed && !noApi ? "none" : "1px solid rgba(255,255,255,0.12)", borderRadius: 12, fontSize: 14, fontWeight: 700, cursor: busy || noApi ? "default" : "pointer", fontFamily: "inherit", boxShadow: installed && !noApi ? "0 4px 20px rgba(252,216,70,0.35)" : "none", transition: "all .18s ease" }}>
+                  <button type="button" disabled={busy || noApi} onClick={installed ? start : refresh} style={{ flex: 1, padding: "12px 20px", background: installed && !noApi ? "linear-gradient(135deg, #6366f1 0%, #6366f1 50%, #818cf8 100%)" : "rgba(255,255,255,0.07)", color: installed && !noApi ? "#060810" : "rgba(255,255,255,.75)", border: installed && !noApi ? "none" : "1px solid rgba(255,255,255,0.12)", borderRadius: 12, fontSize: 14, fontWeight: 700, cursor: busy || noApi ? "default" : "pointer", fontFamily: "inherit", boxShadow: installed && !noApi ? "0 4px 20px rgba(99,102,241,0.35)" : "none", transition: "all .18s ease" }}>
                     {busy ? "Avvio…" : installed ? "Avvia Rojo" : "Re-check"}
                   </button>
                 )}
@@ -2012,7 +2012,7 @@ export default function ProjectChatPage() {
     return (
       <div style={{ minHeight: "100vh", background: "transparent", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Space Grotesk', 'Inter', sans-serif" }}>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
-          <div style={{ width: 24, height: 24, borderRadius: "50%", border: "2px solid rgba(252,216,70,0.12)", borderTopColor: "#6366f1", animation: "spin .7s linear infinite" }} />
+          <div style={{ width: 24, height: 24, borderRadius: "50%", border: "2px solid rgba(99,102,241,0.12)", borderTopColor: "#6366f1", animation: "spin .7s linear infinite" }} />
           <span style={{ fontSize: 13, color: "rgba(255,255,255,0.25)" }}>Loading…</span>
         </div>
         <style>{`@keyframes spin { to { transform: rotate(360deg) } }`}</style>
@@ -2021,7 +2021,12 @@ export default function ProjectChatPage() {
   }
 
   const sidebar = (
-        <aside style={{ width: 248, flexShrink: 0, background: "#212120", borderRight: "1px solid #2c2b28", display: isMobile ? "none" : "flex", flexDirection: "column", padding: "10px 8px 8px", minHeight: 0 }}>
+        <aside style={{ width: 248, flexShrink: 0, background: "#101319", borderRight: "1px solid rgba(255,255,255,0.07)", display: isMobile ? "none" : "flex", flexDirection: "column", padding: "10px 8px 8px", minHeight: 0 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "2px 6px 10px" }}>
+            <LandingStar size={20} />
+            <span style={{ fontSize: 14.5, fontWeight: 700, letterSpacing: "-0.02em", color: "#eef0f7" }}>Vexa</span>
+            <span style={{ fontSize: 9.5, fontWeight: 700, letterSpacing: "0.08em", color: "#8b92a6", border: "1px solid rgba(255,255,255,0.10)", borderRadius: 5, padding: "1px 5px", marginLeft: 2 }}>BETA</span>
+          </div>
           <div style={{ display: "flex", alignItems: "center", gap: 1, padding: "0 2px 6px" }}>
             <button type="button" className="vx-side-icon" title="Dashboard" onClick={() => router.push("/local")}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><rect x="3" y="3" width="18" height="18" rx="2" /><line x1="9" y1="3" x2="9" y2="21" /></svg>
@@ -2034,7 +2039,7 @@ export default function ProjectChatPage() {
             </button>
           </div>
 
-          <button type="button" className="vx-side-item" onClick={startNewChat}>
+          <button type="button" className="vx-side-item vx-new-btn" onClick={startNewChat}>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
             Nuovo
           </button>
@@ -2062,8 +2067,8 @@ export default function ProjectChatPage() {
           <div style={{ borderTop: "1px solid rgba(255,255,255,0.07)", padding: "8px 4px 0", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
             <div style={{ flexShrink: 0, display: "flex", alignItems: "center" }}><UserAvatar profile={profile} size={22} /></div>
             <div style={{ minWidth: 0, flex: 1 }}>
-              <div style={{ fontSize: 12.5, fontWeight: 600, color: "#ecebe4", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{sideName}</div>
-              <div style={{ fontSize: 10.5, color: "#8f8e87" }}>Free</div>
+              <div style={{ fontSize: 12.5, fontWeight: 600, color: "#e6e9f3", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{sideName}</div>
+              <div style={{ fontSize: 10.5, color: "#6b7280" }}>Free</div>
             </div>
             <button type="button" className="vx-side-icon" style={{ width: 26, height: 26 }} title="Impostazioni" onClick={() => setSettingsOpen(true)}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>
@@ -2084,19 +2089,23 @@ export default function ProjectChatPage() {
         <style>{`
           @keyframes vxFadeUp { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: translateY(0) } }
           @keyframes vxStarIn { from { opacity: 0; transform: rotate(-24deg) scale(0.6) } to { opacity: 1; transform: rotate(0deg) scale(1) } }
-          .vx-landing-input::placeholder { color: #8f8e87; }
+          .vx-landing-input::placeholder { color: #6b7280; }
           .vx-l-btn:hover { color: #fff !important; }
           .vx-l-menu-item:hover { background: rgba(255,255,255,0.06) !important; }
           .vx-l-icon:hover { color: #fff !important; background: rgba(255,255,255,0.06) !important; }
           .vx-l-plus:hover { color: #fff !important; background: rgba(255,255,255,0.08) !important; }
           .vx-l-send:hover { opacity: .86; }
-          .vx-side-item { display: flex; align-items: center; gap: 9px; width: 100%; padding: 6px 8px; border: none; background: transparent; color: #c9c7c0; font-size: 13.5px; font-family: inherit; border-radius: 7px; cursor: pointer; text-align: left; line-height: 1.35; }
-          .vx-side-item:hover { background: rgba(255,255,255,0.05); }
-          .vx-side-item.active { background: rgba(255,255,255,0.08); color: #f0efea; }
-          .vx-side-icon { width: 30px; height: 30px; border-radius: 6px; border: none; background: transparent; color: #a8a69f; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
-          .vx-side-icon:hover { background: rgba(255,255,255,0.06); color: #f0efea; }
+          .vx-side-item { position: relative; display: flex; align-items: center; gap: 9px; width: 100%; padding: 7px 9px; border: none; background: transparent; color: #9ba1b4; font-size: 13.5px; font-family: inherit; border-radius: 9px; cursor: pointer; text-align: left; line-height: 1.35; transition: background .16s ease, color .16s ease; }
+          .vx-side-item:hover { background: rgba(255,255,255,0.045); color: #e6e9f3; }
+          .vx-side-item.active { background: linear-gradient(90deg, rgba(99,102,241,0.18), rgba(99,102,241,0.04)); color: #eef0f7; box-shadow: inset 2px 0 0 #6366f1; }
+          .vx-new-btn { background: linear-gradient(135deg, rgba(99,102,241,0.22), rgba(99,102,241,0.10)) !important; border: 1px solid rgba(99,102,241,0.28) !important; color: #eef0f7 !important; }
+          .vx-new-btn:hover { background: linear-gradient(135deg, rgba(99,102,241,0.30), rgba(99,102,241,0.14)) !important; }
+          .vx-side-icon { width: 30px; height: 30px; border-radius: 8px; border: none; background: transparent; color: #8b92a6; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; transition: background .16s ease, color .16s ease; }
+          .vx-side-icon:hover { background: rgba(99,102,241,0.14); color: #e6e9f3; }
+          .vx-composer-card { transition: border-color .2s ease, box-shadow .2s ease; }
+          .vx-composer-card:focus-within { border-color: rgba(99,102,241,0.55) !important; box-shadow: 0 0 0 3px rgba(99,102,241,0.10), 0 24px 60px rgba(0,0,0,0.45) !important; }
         `}</style>
-        <div style={{ display: "flex", height: "100vh", background: "#1b1a18", color: "#f0efea", fontFamily: "'Space Grotesk', 'Inter', sans-serif", overflow: "hidden" }}>
+        <div style={{ display: "flex", height: "100vh", background: "radial-gradient(1000px 520px at 12% -8%, rgba(99,102,241,0.13), transparent 62%), radial-gradient(900px 480px at 92% 108%, rgba(139,92,246,0.10), transparent 62%), #0b0d12", color: "#eef0f7", fontFamily: "'Space Grotesk', 'Inter', sans-serif", overflow: "hidden" }}>
           {sidebar}
           <div style={{ flex: 1, minWidth: 0, position: "relative", display: "flex", alignItems: "center", justifyContent: "center", padding: isMobile ? "80px 16px 32px" : "80px 24px 40px", overflowY: "auto" }}>
           <div style={{ position: "absolute", top: 20, left: "50%", transform: "translateX(-50%)", zIndex: 60 }}>
@@ -2104,17 +2113,17 @@ export default function ProjectChatPage() {
               <span style={{ width: 8, height: 8, borderRadius: "50%", background: pluginConnected === true ? "#4ade80" : pluginConnected === null ? "rgba(255,255,255,0.35)" : "rgba(255,255,255,0.28)", boxShadow: pluginConnected === true ? "0 0 8px rgba(74,222,128,0.7)" : "none", flexShrink: 0 }} />
               <span>{pluginConnected === true ? "Rojo connesso" : pluginConnected === null ? "Cerco Rojo…" : "Rojo non connesso"}</span>
               <span style={{ color: "rgba(255,255,255,0.28)" }}>·</span>
-              <button type="button" onClick={() => setShowConnectModal(true)} className="vx-l-btn" style={{ ...linkBtn, color: "#f0efea", textDecoration: "underline", textUnderlineOffset: 3, textDecorationColor: "rgba(255,255,255,0.45)" }}>{pluginConnected === true ? "Riconnetti" : "Connetti a Rojo"}</button>
+              <button type="button" onClick={() => setShowConnectModal(true)} className="vx-l-btn" style={{ ...linkBtn, color: "#eef0f7", textDecoration: "underline", textUnderlineOffset: 3, textDecorationColor: "rgba(255,255,255,0.45)" }}>{pluginConnected === true ? "Riconnetti" : "Connetti a Rojo"}</button>
             </div>
           </div>
 
           <div style={{ width: "100%", maxWidth: 760, display: "flex", flexDirection: "column", alignItems: "center", animation: "vxFadeUp .55s .06s cubic-bezier(.16,1,.3,1) both" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 13, marginBottom: 26, textAlign: "center", animation: "vxFadeUp .55s .1s cubic-bezier(.16,1,.3,1) both" }}>
               <span style={{ display: "flex", animation: "vxStarIn .6s .16s cubic-bezier(.34,1.56,.64,1) both" }}><LandingStar size={isMobile ? 26 : 32} /></span>
-              <h1 style={{ margin: 0, fontFamily: "Georgia, 'Times New Roman', serif", fontWeight: 400, fontSize: isMobile ? 26 : "clamp(26px, 2.7vw, 37px)", letterSpacing: "-0.012em", lineHeight: 1.15, color: "#f6f5f0" }}>{name ? `${name} è di ritorno!` : "Bentornato!"}</h1>
+              <h1 style={{ margin: 0, fontFamily: "'Space Grotesk', Inter, sans-serif", fontWeight: 700, fontSize: isMobile ? 28 : "clamp(30px, 3.1vw, 42px)", letterSpacing: "-0.032em", lineHeight: 1.12, background: "linear-gradient(180deg, #ffffff 10%, #b9c1ee 100%)", WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent", color: "#f2f4fb" }}>{name ? `${name} è di ritorno!` : "Bentornato!"}</h1>
             </div>
 
-            <div style={{ width: "100%", maxWidth: 720, background: "#262624", border: "1px solid #3a3936", borderRadius: 16, padding: isMobile ? "13px 14px 10px" : "16px 18px 12px", boxShadow: "0 20px 60px rgba(0,0,0,0.30)" }}>
+            <div className="vx-composer-card" style={{ width: "100%", maxWidth: 720, background: "linear-gradient(180deg, #171c26 0%, #131720 100%)", border: "1px solid rgba(255,255,255,0.09)", borderRadius: 18, padding: isMobile ? "13px 14px 10px" : "16px 18px 12px", boxShadow: "0 24px 70px rgba(0,0,0,0.40)" }}>
               {hasAttach && (
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 10 }}>
                   {attachedImages.map((img, i) => (
@@ -2131,7 +2140,7 @@ export default function ProjectChatPage() {
               ))}
               {attachedFiles.map((f, i) => (
                     <div key={`lf-${i}`} style={{ display: "flex", alignItems: "center", gap: 5, padding: "6px 10px", borderRadius: 8, background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.10)", fontSize: 11, color: "rgba(255,255,255,0.7)" }}>
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#a5b4fc" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
                       <span style={{ maxWidth: 90, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{f.name}</span>
                       <button type="button" onClick={() => setAttachedFiles(prev => prev.filter((_, j) => j !== i))} style={{ marginLeft: 2, width: 14, height: 14, borderRadius: "50%", background: "rgba(255,255,255,0.08)", border: "none", color: "rgba(255,255,255,0.45)", fontSize: 9, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
                     </div>
@@ -2153,7 +2162,7 @@ export default function ProjectChatPage() {
                 placeholder={isOverLimit ? "Connetti Studio per continuare…" : "Come posso aiutarti oggi?"}
                 disabled={isOverLimit}
                 rows={1}
-                style={{ width: "100%", background: "transparent", border: "none", boxShadow: "none", outline: "none", resize: "none", color: "#f0efea", fontSize: 15.5, lineHeight: 1.55, fontFamily: "inherit", minHeight: 54, maxHeight: 220, overflowY: "auto", padding: 0 }}
+                style={{ width: "100%", background: "transparent", border: "none", boxShadow: "none", outline: "none", resize: "none", color: "#eef0f7", fontSize: 15.5, lineHeight: 1.55, fontFamily: "inherit", minHeight: 54, maxHeight: 220, overflowY: "auto", padding: 0 }}
               />
 
               <div style={{ display: "flex", alignItems: "center", marginTop: 4 }}>
@@ -2170,10 +2179,10 @@ export default function ProjectChatPage() {
                     </svg>
                   </button>
                   {showAttachMenu && (
-                    <div style={{ position: "absolute", bottom: "calc(100% + 9px)", left: 0, width: 210, background: "#2a2a27", border: "1px solid #3b3a37", borderRadius: 14, padding: 6, zIndex: 120, boxShadow: "0 20px 50px rgba(0,0,0,0.5)" }}>
+                    <div style={{ position: "absolute", bottom: "calc(100% + 9px)", left: 0, width: 210, background: "#171b24", border: "1px solid rgba(255,255,255,0.09)", borderRadius: 14, padding: 6, zIndex: 120, boxShadow: "0 20px 50px rgba(0,0,0,0.5)" }}>
                       <div style={{ fontSize: 10, fontWeight: 700, color: "rgba(255,255,255,0.3)", textTransform: "uppercase", letterSpacing: "0.08em", padding: "5px 10px" }}>Allega</div>
                       <button type="button" className="vx-l-menu-item" onClick={() => fileInputRef.current?.click()} style={{ width: "100%", display: "flex", alignItems: "center", gap: 9, padding: "9px 11px", borderRadius: 10, border: "none", background: "transparent", color: "#e8e9ec", cursor: "pointer", textAlign: "left", fontFamily: "inherit", fontSize: 13 }}>
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#a5b4fc" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg>
                         Immagine
                       </button>
                       <button type="button" className="vx-l-menu-item" onClick={() => fileOnlyRef.current?.click()} style={{ width: "100%", display: "flex", alignItems: "center", gap: 9, padding: "9px 11px", borderRadius: 10, border: "none", background: "transparent", color: "#e8e9ec", cursor: "pointer", textAlign: "left", fontFamily: "inherit", fontSize: 13 }}>
@@ -2196,9 +2205,9 @@ export default function ProjectChatPage() {
                   onClick={() => { if (canSend) generate() }}
                   className="vx-l-send"
                   title="Invia (Invio)"
-                  style={{ width: 30, height: 30, borderRadius: 8, border: "none", background: canSend ? "#6366f1" : "transparent", color: canSend ? "#141310" : "rgba(255,255,255,0.25)", display: "flex", alignItems: "center", justifyContent: "center", cursor: canSend ? "pointer" : "not-allowed", transition: "all .18s ease", marginLeft: 4 }}
+                  style={{ width: 34, height: 34, borderRadius: 11, border: "none", background: canSend ? "linear-gradient(135deg, #818cf8 0%, #6366f1 55%, #4f46e5 100%)" : "rgba(255,255,255,0.05)", color: canSend ? "#ffffff" : "rgba(255,255,255,0.28)", boxShadow: canSend ? "0 8px 22px rgba(99,102,241,0.42)" : "none", display: "flex", alignItems: "center", justifyContent: "center", cursor: canSend ? "pointer" : "not-allowed", transition: "all .18s ease", marginLeft: 4 }}
                 >
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="13 6 19 12 13 18" /></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 2 11 13" /><path d="M22 2 15 22 11 13 2 9z" /></svg>
                 </button>
               </div>
             </div>
@@ -2210,8 +2219,8 @@ export default function ProjectChatPage() {
                   <svg width="11" height="11" viewBox="0 0 11 11" fill="none" style={{ opacity: 0.55, transform: projMenuOpen ? "rotate(180deg)" : "none", transition: "transform .18s ease" }}><path d="M1.5 3.5l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 </button>
                 {projMenuOpen && (
-                  <div style={{ position: "absolute", bottom: "calc(100% + 10px)", left: 0, width: 240, background: "#2a2a27", border: "1px solid #3b3a37", borderRadius: 14, padding: 6, zIndex: 120, boxShadow: "0 20px 50px rgba(0,0,0,0.5)" }}>
-                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, padding: "9px 11px", fontSize: 13, color: "#f0efea" }}>
+                  <div style={{ position: "absolute", bottom: "calc(100% + 10px)", left: 0, width: 240, background: "#171b24", border: "1px solid rgba(255,255,255,0.09)", borderRadius: 14, padding: 6, zIndex: 120, boxShadow: "0 20px 50px rgba(0,0,0,0.5)" }}>
+                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, padding: "9px 11px", fontSize: 13, color: "#eef0f7" }}>
                       <span style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{project.name}</span>
                       <i className="bi bi-check-lg" style={{ fontSize: 13, color: "#6366f1" }} />
                     </div>
@@ -2223,12 +2232,12 @@ export default function ProjectChatPage() {
 
               <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
                 <div style={{ position: "relative" }}>
-                  <button type="button" className="vx-l-btn" onClick={() => setEdModelOpen(v => !v)} style={{ ...linkBtn, color: "#f0efea" }}>
+                  <button type="button" className="vx-l-btn" onClick={() => setEdModelOpen(v => !v)} style={{ ...linkBtn, color: "#eef0f7" }}>
                     {edModelLabel}
                     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" style={{ opacity: 0.55, transform: edModelOpen ? "rotate(180deg)" : "none", transition: "transform .18s ease" }}><path d="M1.5 3.5l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
                   </button>
                   {edModelOpen && (
-                    <div style={{ position: "absolute", bottom: "calc(100% + 10px)", right: 0, width: 218, background: "#2a2a27", border: "1px solid #3b3a37", borderRadius: 14, padding: 6, zIndex: 120, boxShadow: "0 20px 50px rgba(0,0,0,0.5)" }}>
+                    <div style={{ position: "absolute", bottom: "calc(100% + 10px)", right: 0, width: 218, background: "#171b24", border: "1px solid rgba(255,255,255,0.09)", borderRadius: 14, padding: 6, zIndex: 120, boxShadow: "0 20px 50px rgba(0,0,0,0.5)" }}>
                       <div style={{ fontSize: 10, fontWeight: 700, color: "rgba(255,255,255,0.3)", textTransform: "uppercase", letterSpacing: "0.08em", padding: "5px 10px" }}>Modello</div>
                       {([
                         { id: "vexa-team", label: "Vexa Team", sub: "qwen · hunyuan · team", icon: "bi-diagram-3", disabled: false },
@@ -2347,22 +2356,27 @@ export default function ProjectChatPage() {
         <div className="grain" />
       </div>
 
-      <div className="vx-app" style={{ display: "flex", height: "100vh", background: "#1b1a18", fontFamily: "'Space Grotesk', 'Inter', sans-serif", color: "#f0efea", overflow: "hidden" }}>
+      <div className="vx-app" style={{ display: "flex", height: "100vh", background: "radial-gradient(1000px 520px at 10% -10%, rgba(99,102,241,0.12), transparent 62%), radial-gradient(900px 500px at 94% 110%, rgba(139,92,246,0.09), transparent 62%), #0b0d12", fontFamily: "'Space Grotesk', 'Inter', sans-serif", color: "#eef0f7", overflow: "hidden" }}>
         <style>{`
-          .vx-side-item { display: flex; align-items: center; gap: 9px; width: 100%; padding: 6px 8px; border: none; background: transparent; color: #c9c7c0; font-size: 13.5px; font-family: inherit; border-radius: 7px; cursor: pointer; text-align: left; line-height: 1.35; }
-          .vx-side-item:hover { background: rgba(255,255,255,0.05); }
-          .vx-side-item.active { background: rgba(255,255,255,0.08); color: #f0efea; }
-          .vx-side-icon { width: 30px; height: 30px; border-radius: 6px; border: none; background: transparent; color: #a8a69f; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
-          .vx-side-icon:hover { background: rgba(255,255,255,0.06); color: #f0efea; }
-          .vx-composer textarea::placeholder { color: #8f8e87; }
+          .vx-side-item { position: relative; display: flex; align-items: center; gap: 9px; width: 100%; padding: 7px 9px; border: none; background: transparent; color: #9ba1b4; font-size: 13.5px; font-family: inherit; border-radius: 9px; cursor: pointer; text-align: left; line-height: 1.35; transition: background .16s ease, color .16s ease; }
+          .vx-side-item:hover { background: rgba(255,255,255,0.045); color: #e6e9f3; }
+          .vx-side-item.active { background: linear-gradient(90deg, rgba(99,102,241,0.18), rgba(99,102,241,0.04)); color: #eef0f7; box-shadow: inset 2px 0 0 #6366f1; }
+          .vx-new-btn { background: linear-gradient(135deg, rgba(99,102,241,0.22), rgba(99,102,241,0.10)) !important; border: 1px solid rgba(99,102,241,0.28) !important; color: #eef0f7 !important; }
+          .vx-new-btn:hover { background: linear-gradient(135deg, rgba(99,102,241,0.30), rgba(99,102,241,0.14)) !important; }
+          .vx-side-icon { width: 30px; height: 30px; border-radius: 8px; border: none; background: transparent; color: #8b92a6; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; transition: background .16s ease, color .16s ease; }
+          .vx-side-icon:hover { background: rgba(99,102,241,0.14); color: #e6e9f3; }
+          .vx-composer-card { transition: border-color .2s ease, box-shadow .2s ease; }
+          .vx-composer-card:focus-within { border-color: rgba(99,102,241,0.55) !important; box-shadow: 0 0 0 3px rgba(99,102,241,0.10), 0 24px 60px rgba(0,0,0,0.45) !important; }
+          .vx-composer textarea::placeholder { color: #6b7280; }
         `}</style>
 
 {sidebar}
 
         <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", minHeight: 0, position: "relative", zIndex: 1 }}>
           <div style={{ height: 52, flexShrink: 0, display: "flex", alignItems: "center", gap: 7, padding: "0 16px" }}>
-            <span style={{ fontSize: 14, fontWeight: 600, color: "#ecebe4", maxWidth: isMobile ? 160 : 380, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{project.name}</span>
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#8f8e87" strokeWidth="2"><polyline points="6 9 12 15 18 9" /></svg>
+            <LandingStar size={18} />
+            <span style={{ fontSize: 14, fontWeight: 600, color: "#e6e9f3", maxWidth: isMobile ? 160 : 380, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{project.name}</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#6b7280" strokeWidth="2"><polyline points="6 9 12 15 18 9" /></svg>
             <div style={{ flex: 1 }} />
             <button type="button" onClick={() => setShowConnectModal(true)} style={{ display: "flex", alignItems: "center", gap: 7, background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 999, padding: "5px 11px", fontFamily: "inherit", fontSize: 12, color: "rgba(255,255,255,0.7)", cursor: "pointer", whiteSpace: "nowrap" }}>
               <span style={{ width: 7, height: 7, borderRadius: "50%", background: pluginConnected === true ? "#4ade80" : pluginConnected === null ? "rgba(255,255,255,0.35)" : "rgba(255,255,255,0.28)", flexShrink: 0 }} />
@@ -2380,7 +2394,7 @@ export default function ProjectChatPage() {
           <div style={{ width: "100%", maxWidth: 720, margin: "0 auto", padding: isMobile ? "18px 16px 24px" : "18px 24px 26px", display: "flex", flexDirection: "column", gap: "var(--compact-gap, 28px)" }}>
             {loadingMsgs ? (
               <div style={{ display: "flex", justifyContent: "center", padding: 70 }}>
-                <div style={{ width: 22, height: 22, borderRadius: "50%", border: "2px solid rgba(252,216,70,0.12)", borderTopColor: "#6366f1", animation: "spin .7s linear infinite" }} />
+                <div style={{ width: 22, height: 22, borderRadius: "50%", border: "2px solid rgba(99,102,241,0.12)", borderTopColor: "#6366f1", animation: "spin .7s linear infinite" }} />
               </div>
             ) : messages.length === 0 && !loading ? (
               <>
@@ -2394,7 +2408,7 @@ export default function ProjectChatPage() {
                         type="button"
                         onClick={() => applyQuickStart(qs)}
                         className="lm-quest-row"
-                        style={{ display: "flex", alignItems: "center", gap: 11, padding: "12px 14px", background: i === 0 ? "rgba(125,211,252,0.06)" : "rgba(255,255,255,0.03)", border: i === 0 ? "1px solid rgba(125,211,252,0.35)" : "1px solid rgba(255,255,255,0.10)", borderRadius: 13, fontSize: 13, fontWeight: 600, cursor: "pointer", color: "rgba(255,255,255,0.85)", fontFamily: "'Space Grotesk', 'Inter', sans-serif", animation: `chipPop .4s ${0.22 + i * 0.06}s cubic-bezier(.34,1.56,.64,1) both`, transition: "all .18s ease", textAlign: "left" }}
+                        style={{ display: "flex", alignItems: "center", gap: 11, padding: "12px 14px", background: i === 0 ? "rgba(99,102,241,0.06)" : "rgba(255,255,255,0.03)", border: i === 0 ? "1px solid rgba(99,102,241,0.35)" : "1px solid rgba(255,255,255,0.10)", borderRadius: 13, fontSize: 13, fontWeight: 600, cursor: "pointer", color: "rgba(255,255,255,0.85)", fontFamily: "'Space Grotesk', 'Inter', sans-serif", animation: `chipPop .4s ${0.22 + i * 0.06}s cubic-bezier(.34,1.56,.64,1) both`, transition: "all .18s ease", textAlign: "left" }}
                       >
                         <span style={{ width: 30, height: 30, borderRadius: 9, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.10)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                           <i className={"bi " + qs.icon} style={{ fontSize: 14, color: "rgba(255,255,255,0.75)" }} />
@@ -2458,7 +2472,7 @@ export default function ProjectChatPage() {
                   style={{
                     display: "inline-flex", alignItems: "center", gap: 6, padding: "4px 2px",
                     background: "transparent", fontSize: 12, fontWeight: 500,
-                    cursor: "pointer", color: "#a8a69f", border: "none",
+                    cursor: "pointer", color: "#8b92a6", border: "none",
                     fontFamily: "'Space Grotesk', 'Inter', sans-serif",
                   }}
                 >
@@ -2491,7 +2505,7 @@ export default function ProjectChatPage() {
                   style={{
                     display: "inline-flex", alignItems: "center", gap: 6, padding: "4px 2px",
                     background: "transparent", fontSize: 12, fontWeight: 500,
-                    cursor: "pointer", color: "#a8a69f", border: "none",
+                    cursor: "pointer", color: "#8b92a6", border: "none",
                     fontFamily: "'Space Grotesk', 'Inter', sans-serif",
                   }}
                 >
@@ -2591,9 +2605,9 @@ export default function ProjectChatPage() {
               </div>
 
               {(Object.keys(datamodelSnapshot).length > 0 || gameModelJson) && (
-                <div style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "6px 11px", ...glassPill, borderRadius: 100, border: "1px solid rgba(252,216,70,0.16)", animation: "chipPop .38s cubic-bezier(.34,1.56,.64,1) both" }}>
-                  <i className="bi bi-diagram-3" style={{ fontSize: 11, color: "rgba(252,216,70,0.65)" }} />
-                  <span style={{ fontSize: 11, color: "rgba(252,216,70,0.65)", fontWeight: 600 }}>Game scanned</span>
+                <div style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "6px 11px", ...glassPill, borderRadius: 100, border: "1px solid rgba(99,102,241,0.16)", animation: "chipPop .38s cubic-bezier(.34,1.56,.64,1) both" }}>
+                  <i className="bi bi-diagram-3" style={{ fontSize: 11, color: "rgba(99,102,241,0.65)" }} />
+                  <span style={{ fontSize: 11, color: "rgba(99,102,241,0.65)", fontWeight: 600 }}>Game scanned</span>
                 </div>
               )}
             </div>
@@ -2609,22 +2623,22 @@ export default function ProjectChatPage() {
                 ))}
                 {attachedFiles.map((f, i) => (
                   <div key={`file-${i}`} style={{ display: "flex", alignItems: "center", gap: 5, padding: "6px 10px", borderRadius: 8, ...glassPill, fontSize: 11, color: "rgba(255,255,255,0.6)", fontFamily: "'JetBrains Mono', monospace" }}>
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#a5b4fc" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
                     <span style={{ maxWidth: 80, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{f.name}</span>
                     <button type="button" onClick={() => setAttachedFiles(prev => prev.filter((_, j) => j !== i))} style={{ marginLeft: 2, width: 14, height: 14, borderRadius: "50%", background: "rgba(255,255,255,0.08)", border: "none", color: "rgba(255,255,255,0.4)", fontSize: 9, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
                   </div>
                 ))}
               </div>
             )}
-            <div style={{
+            <div className="vx-composer-card" style={{
               display: "flex", alignItems: "flex-end", gap: 9,
-              background: "#262624",
+              background: "linear-gradient(180deg, #171c26 0%, #131720 100%)",
               border: isOverLimit
                 ? "1px solid rgba(252,100,100,0.35)"
-                : inputFocused ? "1px solid #55534d" : "1px solid #3a3936",
-              borderRadius: 16,
+                : inputFocused ? "1px solid rgba(99,102,241,0.55)" : "1px solid rgba(255,255,255,0.09)",
+              borderRadius: 18,
               padding: isMobile ? "10px 10px 10px 14px" : "12px 12px 12px 16px",
-              boxShadow: "0 18px 50px rgba(0,0,0,0.28)",
+              boxShadow: inputFocused ? "0 0 0 3px rgba(99,102,241,0.10), 0 22px 55px rgba(0,0,0,0.42)" : "0 18px 50px rgba(0,0,0,0.32)",
               opacity: loading ? 0.60 : isOverLimit ? 0.55 : 1,
               pointerEvents: loading || isOverLimit ? "none" : "auto",
               transition: "border-color .2s ease, opacity .2s ease",
@@ -2686,7 +2700,7 @@ export default function ProjectChatPage() {
                       style={{ width: "100%", display: "flex", alignItems: "center", gap: 9, padding: "9px 11px", borderRadius: 10, border: "none", background: "transparent", cursor: "pointer", textAlign: "left", fontFamily: "'Space Grotesk', 'Inter', sans-serif", color: "#e8e9ec" }}
                       className="g-menu-item"
                     >
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#a5b4fc" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
                       </svg>
                       <span style={{ fontSize: 13, fontWeight: 500 }}>Image</span>
@@ -2715,7 +2729,7 @@ export default function ProjectChatPage() {
                   style={{
                     display: "flex", alignItems: "center", gap: 6, height: 36, padding: "0 6px",
                     background: "transparent", border: "none", borderRadius: 8,
-                    fontSize: 12.5, fontWeight: 500, cursor: "pointer", color: "#a8a69f",
+                    fontSize: 12.5, fontWeight: 500, cursor: "pointer", color: "#8b92a6",
                     fontFamily: "inherit", whiteSpace: "nowrap",
                   }}
                 >
@@ -2793,7 +2807,7 @@ export default function ProjectChatPage() {
                     border: "none", flexShrink: 0,
                     background: (prompt.trim() || attachedImages.length > 0 || attachedFiles.length > 0) && !isOverLimit ? "linear-gradient(135deg, #6366f1 0%, #6366f1 50%, #818cf8 100%)" : "rgba(255,255,255,0.06)",
                     color: (prompt.trim() || attachedImages.length > 0 || attachedFiles.length > 0) && !isOverLimit ? "#060810" : "rgba(255,255,255,0.20)",
-                    boxShadow: (prompt.trim() || attachedImages.length > 0 || attachedFiles.length > 0) && !isOverLimit ? "0 4px 20px rgba(252,216,70,0.5), inset 0 1px 0 rgba(255,255,255,0.3)" : "none",
+                    boxShadow: (prompt.trim() || attachedImages.length > 0 || attachedFiles.length > 0) && !isOverLimit ? "0 4px 20px rgba(99,102,241,0.5), inset 0 1px 0 rgba(255,255,255,0.3)" : "none",
                     cursor: (prompt.trim() || attachedImages.length > 0 || attachedFiles.length > 0) && !isOverLimit ? "pointer" : "not-allowed",
                     display: "flex", alignItems: "center", justifyContent: "center",
                     transition: "all .2s cubic-bezier(.34,1.56,.64,1)",
@@ -2829,20 +2843,20 @@ export default function ProjectChatPage() {
                   disabled={repairing}
                   title="Auto-ripara: usa il report QA runtime per correggere script errati e riapplicare in Studio"
                   style={{
-                    width: 32, height: 32, borderRadius: 8, border: "1px solid rgba(252,216,70,0.30)",
-                    background: repairing ? "rgba(252,216,70,0.16)" : "rgba(252,216,70,0.08)",
-                    color: repairing ? "rgba(252,216,70,0.7)" : "#6366f1", cursor: repairing ? "wait" : "pointer",
+                    width: 32, height: 32, borderRadius: 8, border: "1px solid rgba(99,102,241,0.30)",
+                    background: repairing ? "rgba(99,102,241,0.16)" : "rgba(99,102,241,0.08)",
+                    color: repairing ? "rgba(99,102,241,0.7)" : "#6366f1", cursor: repairing ? "wait" : "pointer",
                     display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
                     transition: "all .15s ease", fontSize: 14,
                   }}
-                  onMouseEnter={e => { if (!repairing) (e.currentTarget as HTMLButtonElement).style.background = "rgba(252,216,70,0.18)" }}
-                  onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = repairing ? "rgba(252,216,70,0.16)" : "rgba(252,216,70,0.08)" }}
+                  onMouseEnter={e => { if (!repairing) (e.currentTarget as HTMLButtonElement).style.background = "rgba(99,102,241,0.18)" }}
+                  onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = repairing ? "rgba(99,102,241,0.16)" : "rgba(99,102,241,0.08)" }}
                 >
                   <i className="bi bi-bandaid" />
                 </button>
               )}
             </div>
-            <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "1px 6px 0", fontSize: 11.5, color: "#8f8e87" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "1px 6px 0", fontSize: 11.5, color: "#6b7280" }}>
               <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>Vexa è un&apos;IA e può commettere errori.</span>
               <div style={{ flex: 1 }} />
               <span style={{ flexShrink: 0 }}>{edModel === "hunyuan3d-2.1" ? "Hunyuan3D 2.1" : edModel === "local/qwen3-8b" ? "Qwen 3" : "Vexa Team"}</span>

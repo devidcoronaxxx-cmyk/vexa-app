@@ -35,11 +35,11 @@ function timeAgo(dateStr: string): string {
 
 // Deterministic gradient accent per project (name-hash → hue pairs)
 const ACCENT_PAIRS = [
-  ["#a78bfa", "#fcd846"],
-  ["#c4b5fd", "#a78bfa"],
-  ["#fcd846", "#fcd846"],
-  ["#fbbf24", "#c4b5fd"],
-  ["#a78bfa", "#fcd846"],
+  ["#a78bfa", "#818cf8"],
+  ["#a5b4fc", "#a78bfa"],
+  ["#818cf8", "#818cf8"],
+  ["#fbbf24", "#a5b4fc"],
+  ["#a78bfa", "#818cf8"],
   ["#fb7185", "#fbbf24"],
 ] as const
 
@@ -175,7 +175,7 @@ function ProjectThumbnail({ placeId }: { placeId: number | null }) {
 const G = {
   fill:        "rgba(255,255,255,0.05)",
   fillHover:   "rgba(255,255,255,0.09)",
-  border:      "rgba(252,216,70,0.14)",
+  border:      "rgba(99,102,241,0.14)",
   blur:        "blur(24px) saturate(1.6)",
   blurHeavy:   "blur(40px) saturate(1.8)",
   shadow:      "0 4px 24px rgba(0,0,0,0.35)",
@@ -187,14 +187,14 @@ const glassPill: Properties = {
   backdropFilter:       G.blur,
   WebkitBackdropFilter: G.blur,
   border:               "1px solid " + G.border,
-  boxShadow:            "inset 0 1px 0 rgba(255,255,255,0.10), 0 0 18px rgba(252,216,70,0.04)",
+  boxShadow:            "inset 0 1px 0 rgba(255,255,255,0.10), 0 0 18px rgba(99,102,241,0.04)",
 }
 
 const glassModal: Properties = {
   background:           "rgba(8,9,12,0.97)",
   backdropFilter:       G.blurHeavy,
   WebkitBackdropFilter: G.blurHeavy,
-  border:               "1px solid rgba(252,216,70,0.16)",
+  border:               "1px solid rgba(99,102,241,0.16)",
   boxShadow:            ["inset 0 1px 0 rgba(255,255,255,0.12)", G.shadowModal, "0 0 60px rgba(167,139,250,0.08)"].join(", "),
 }
 
@@ -495,7 +495,7 @@ function AdminPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
                         <div style={{ fontSize: 13, fontWeight: 600, color: "#fff", display: "flex", alignItems: "center", gap: 6 }}>
                           {userName}
                           {u.roblox_user_id && (
-                            <span style={{ fontSize: 10, color: "#fcd846", background: "rgba(252,216,70,0.10)", border: "1px solid rgba(252,216,70,0.22)", borderRadius: 4, padding: "1px 5px", fontWeight: 600 }}>
+                            <span style={{ fontSize: 10, color: "#818cf8", background: "rgba(99,102,241,0.10)", border: "1px solid rgba(99,102,241,0.22)", borderRadius: 4, padding: "1px 5px", fontWeight: 600 }}>
                               Roblox
                             </span>
                           )}
@@ -537,8 +537,8 @@ function RobloxStudioModal({ open, onClose, onOpenStudio }: { open: boolean; onC
       <ModalBackdrop onClick={close} />
       <div style={{ position: "relative", width: "min(420px,calc(100vw - 40px))", ...glassModal, borderRadius: 20, overflow: "hidden", animation: closing ? "gScaleOut .22s ease forwards" : "gScaleIn .28s cubic-bezier(.16,1,.3,1) forwards" }}>
         <div style={{ padding: "24px 24px 20px" }}>
-          <div style={{ width: 44, height: 44, borderRadius: 14, background: "rgba(252,216,70,.10)", border: "1px solid rgba(252,216,70,.20)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 16, animation: "gShakeIn .4s cubic-bezier(.16,1,.3,1)" }}>
-            <i className="bi bi-rocket-takeoff" style={{ fontSize: 20, color: "#fcd846" }} />
+          <div style={{ width: 44, height: 44, borderRadius: 14, background: "rgba(99,102,241,.10)", border: "1px solid rgba(99,102,241,.20)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 16, animation: "gShakeIn .4s cubic-bezier(.16,1,.3,1)" }}>
+            <i className="bi bi-rocket-takeoff" style={{ fontSize: 20, color: "#818cf8" }} />
           </div>
           <div style={{ fontSize: 17, fontWeight: 700, marginBottom: 6, letterSpacing: "-0.02em", color: "#fff" }}>Open Roblox Studio?</div>
           <div style={{ fontSize: 14, color: "rgba(255,255,255,0.45)", lineHeight: 1.55 }}>
@@ -548,7 +548,7 @@ function RobloxStudioModal({ open, onClose, onOpenStudio }: { open: boolean; onC
         <div style={{ height: 1, background: "rgba(255,255,255,0.07)" }} />
         <div style={{ display: "flex", gap: 10, padding: "16px 24px" }}>
           <button type="button" onClick={close} style={{ flex: 1, height: 40, borderRadius: 10, ...glassPill, fontSize: 14, fontWeight: 600, color: "rgba(255,255,255,.7)", cursor: "pointer", fontFamily: "inherit", transition: "all .18s" }}>Not now</button>
-          <button type="button" onClick={() => { onOpenStudio(); close() }} style={{ flex: 1, height: 40, borderRadius: 10, background: "rgba(252,216,70,.14)", border: "1px solid rgba(252,216,70,.28)", fontSize: 14, fontWeight: 700, color: "#fcd846", cursor: "pointer", fontFamily: "inherit", transition: "all .18s" }}>Open Studio</button>
+          <button type="button" onClick={() => { onOpenStudio(); close() }} style={{ flex: 1, height: 40, borderRadius: 10, background: "rgba(99,102,241,.14)", border: "1px solid rgba(99,102,241,.28)", fontSize: 14, fontWeight: 700, color: "#818cf8", cursor: "pointer", fontFamily: "inherit", transition: "all .18s" }}>Open Studio</button>
         </div>
       </div>
     </div>
@@ -696,7 +696,7 @@ export default function DashboardShell({ profile, initialProjects }: { profile: 
 
         /* Project card — NO upward translate on hover, just a subtle lift */
         .g-proj-card           { transition: box-shadow 0.26s ease, border-color 0.26s ease, opacity 0.2s ease, transform 0.26s cubic-bezier(.16,1,.3,1) !important; }
-        .g-proj-card:hover     { box-shadow: 0 16px 40px rgba(0,0,0,0.45), 0 0 0 1px rgba(252,216,70,0.28), 0 0 32px rgba(252,216,70,0.12) !important; border-color: rgba(252,216,70,0.4) !important; transform: translateY(-3px) !important; }
+        .g-proj-card:hover     { box-shadow: 0 16px 40px rgba(0,0,0,0.45), 0 0 0 1px rgba(99,102,241,0.28), 0 0 32px rgba(99,102,241,0.12) !important; border-color: rgba(99,102,241,0.4) !important; transform: translateY(-3px) !important; }
         .g-proj-card:active    { opacity: 0.85 !important; transform: translateY(0) scale(0.985) !important; }
         .g-proj-card:hover .g-accent-glow { opacity: 1 !important; }
 
@@ -754,15 +754,15 @@ export default function DashboardShell({ profile, initialProjects }: { profile: 
           height: 58,
           background: scrolled ? "rgba(6,7,10,0.9)" : "rgba(6,7,10,0.55)",
           backdropFilter: "blur(28px)", WebkitBackdropFilter: "blur(28px)",
-          borderBottom: scrolled ? "1px solid rgba(252,216,70,0.16)" : "1px solid rgba(255,255,255,0.06)",
-          boxShadow: scrolled ? "0 6px 40px rgba(0,0,0,0.5), 0 1px 0 rgba(252,216,70,0.06)" : "none",
+          borderBottom: scrolled ? "1px solid rgba(99,102,241,0.16)" : "1px solid rgba(255,255,255,0.06)",
+          boxShadow: scrolled ? "0 6px 40px rgba(0,0,0,0.5), 0 1px 0 rgba(99,102,241,0.06)" : "none",
           transition: "background 0.3s, border-color 0.3s, box-shadow 0.3s",
           animation: "gHeaderIn 0.45s cubic-bezier(0.16,1,0.3,1) both",
         }}>
           <div style={{ display: "flex", alignItems: "center", gap: 9, animation: "gFloat 6s ease-in-out infinite" }}>
-            <Image src="/icons/vexa-mark-cream.png" alt="Vexa" width={22} height={22} style={{ objectFit: "contain", filter: "drop-shadow(0 0 8px rgba(252,216,70,0.5))" }} />
+            <Image src="/icons/vexa-mark-cream.png" alt="Vexa" width={22} height={22} style={{ objectFit: "contain", filter: "drop-shadow(0 0 8px rgba(99,102,241,0.5))" }} />
             <span className="vx-display" style={{ fontSize: 15, color: "#fff", letterSpacing: "-0.02em" }}>Vexa</span>
-            <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "#060810", background: "linear-gradient(135deg,#fcd846,#fcd846)", borderRadius: 6, padding: "2px 6px", marginLeft: 2 }}>Studio</span>
+            <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "#060810", background: "linear-gradient(135deg,#818cf8,#818cf8)", borderRadius: 6, padding: "2px 6px", marginLeft: 2 }}>Studio</span>
           </div>
 
 
@@ -808,18 +808,18 @@ export default function DashboardShell({ profile, initialProjects }: { profile: 
           {/* Spectacular hero */}
           <div className="vx-hero-panel" style={{ padding: "32px 34px", marginBottom: 20 }}>
             <div style={{ position: "absolute", top: -140, right: -80, width: 340, height: 340, borderRadius: "50%", background: "radial-gradient(circle, rgba(167,139,250,0.32) 0%, transparent 65%)", pointerEvents: "none" }} />
-            <div style={{ position: "absolute", bottom: -180, left: 140, width: 320, height: 320, borderRadius: "50%", background: "radial-gradient(circle, rgba(252,216,70,0.22) 0%, transparent 65%)", pointerEvents: "none" }} />
+            <div style={{ position: "absolute", bottom: -180, left: 140, width: 320, height: 320, borderRadius: "50%", background: "radial-gradient(circle, rgba(99,102,241,0.22) 0%, transparent 65%)", pointerEvents: "none" }} />
 
             <div style={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-                <div style={{ position: "relative", width: 66, height: 66, borderRadius: 21, padding: 2, border: "1px solid rgba(252,216,70,0.35)", boxShadow: "0 10px 30px rgba(0,0,0,0.4), 0 0 34px rgba(252,216,70,0.25), inset 0 1px 0 rgba(255,255,255,0.2)", flexShrink: 0, background: "linear-gradient(135deg, rgba(252,216,70,0.35), rgba(167,139,250,0.35))" }}>
+                <div style={{ position: "relative", width: 66, height: 66, borderRadius: 21, padding: 2, border: "1px solid rgba(99,102,241,0.35)", boxShadow: "0 10px 30px rgba(0,0,0,0.4), 0 0 34px rgba(99,102,241,0.25), inset 0 1px 0 rgba(255,255,255,0.2)", flexShrink: 0, background: "linear-gradient(135deg, rgba(99,102,241,0.35), rgba(167,139,250,0.35))" }}>
                   <div style={{ borderRadius: 18, overflow: "hidden", width: "100%", height: "100%" }}>
                     <UserAvatar profile={profile} size={62} />
                   </div>
                 </div>
                 <div>
-                  <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#ffe98a", marginBottom: 5, display: "flex", alignItems: "center", gap: 7 }}>
-                    <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#fcd846", boxShadow: "0 0 10px rgba(252,216,70,0.9)", animation: "livePulse 2.2s ease infinite" }} />
+                  <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#a5b4fc", marginBottom: 5, display: "flex", alignItems: "center", gap: 7 }}>
+                    <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#818cf8", boxShadow: "0 0 10px rgba(99,102,241,0.9)", animation: "livePulse 2.2s ease infinite" }} />
                     Welcome back
                   </div>
                   <h1 className="vx-display" style={{ fontSize: 34, color: "#fff", margin: 0, animation: "gCountUp .5s .1s cubic-bezier(.16,1,.3,1) both" }}>
@@ -844,8 +844,8 @@ export default function DashboardShell({ profile, initialProjects }: { profile: 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 12, marginBottom: 26, animation: "gSlideDown .4s .15s cubic-bezier(.16,1,.3,1) both" }}>
             {[
               { icon: "bi-folder2-open", label: "Projects", value: projects.length, color: "#a78bfa", rgb: "167,139,250" },
-              { icon: "bi-stars", label: "AI generated", value: projects.length > 0 ? projects.length * 3 : 0, color: "#fcd846", rgb: "190,242,100" },
-              { icon: "bi-activity", label: "Last update", value: projects.length > 0 ? "Live" : "—", color: "#fcd846", rgb: "163,230,53" },
+              { icon: "bi-stars", label: "AI generated", value: projects.length > 0 ? projects.length * 3 : 0, color: "#818cf8", rgb: "190,242,100" },
+              { icon: "bi-activity", label: "Last update", value: projects.length > 0 ? "Live" : "—", color: "#818cf8", rgb: "163,230,53" },
             ].map(s => (
               <div key={s.label} className="vx-stat" style={{ display: "flex", alignItems: "center", gap: 12, padding: "15px 17px", border: "1px solid rgba(255,255,255,0.08)", boxShadow: `inset 0 1px 0 rgba(255,255,255,0.06), 0 0 30px rgba(${s.rgb},0.05)` }}>
                 <div style={{ width: 38, height: 38, borderRadius: 11, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", background: `rgba(${s.rgb},0.12)`, border: `1px solid rgba(${s.rgb},0.28)`, boxShadow: `0 4px 14px rgba(${s.rgb},0.15), inset 0 1px 0 rgba(255,255,255,0.12)` }}>
@@ -880,7 +880,7 @@ export default function DashboardShell({ profile, initialProjects }: { profile: 
                   const count = key === "all" ? projects.length : projects.filter(p => favoriteIds.includes(p.id)).length
                   const active = filter === key
                   return (
-                    <button key={key} type="button" onClick={() => setFilter(key)} style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 12px", borderRadius: 7, border: "none", cursor: "pointer", fontFamily: "inherit", fontSize: 12.5, fontWeight: active ? 700 : 500, color: active ? "#fff" : "rgba(255,255,255,0.45)", background: active ? "rgba(252,216,70,0.22)" : "transparent", boxShadow: active ? "inset 0 1px 0 rgba(255,255,255,0.10), 0 2px 10px rgba(0,0,0,0.25)" : "none", transition: "all .18s" }}>
+                    <button key={key} type="button" onClick={() => setFilter(key)} style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 12px", borderRadius: 7, border: "none", cursor: "pointer", fontFamily: "inherit", fontSize: 12.5, fontWeight: active ? 700 : 500, color: active ? "#fff" : "rgba(255,255,255,0.45)", background: active ? "rgba(99,102,241,0.22)" : "transparent", boxShadow: active ? "inset 0 1px 0 rgba(255,255,255,0.10), 0 2px 10px rgba(0,0,0,0.25)" : "none", transition: "all .18s" }}>
                       <i className={"bi " + icon} style={{ fontSize: 12 }} />
                       {label}
                       <span style={{ fontSize: 10.5, fontWeight: 700, color: active ? "rgba(255,255,255,0.7)" : "rgba(255,255,255,0.3)", background: active ? "rgba(255,255,255,0.14)" : "rgba(255,255,255,0.05)", borderRadius: 6, padding: "1px 6px" }}>{count}</span>
@@ -941,7 +941,7 @@ export default function DashboardShell({ profile, initialProjects }: { profile: 
                   : `No projects match "${search}"`}
               </p>
               {filter === "fav" && !search.trim() && (
-                <button type="button" onClick={() => setFilter("all")} style={{ marginTop: 16, display: "flex", alignItems: "center", gap: 7, padding: "9px 18px", background: "rgba(252,216,70,0.14)", border: "1px solid rgba(252,216,70,0.35)", borderRadius: 10, fontSize: 13, fontWeight: 600, color: "#fff", cursor: "pointer", fontFamily: "inherit", transition: "all .18s" }}>
+                <button type="button" onClick={() => setFilter("all")} style={{ marginTop: 16, display: "flex", alignItems: "center", gap: 7, padding: "9px 18px", background: "rgba(99,102,241,0.14)", border: "1px solid rgba(99,102,241,0.35)", borderRadius: 10, fontSize: 13, fontWeight: 600, color: "#fff", cursor: "pointer", fontFamily: "inherit", transition: "all .18s" }}>
                   <i className="bi bi-folder2-open" style={{ fontSize: 12 }} />View all projects
                 </button>
               )}

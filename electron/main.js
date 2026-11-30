@@ -37,7 +37,6 @@ app.setName("Vexa");
 let mainWindow = null;
 let tray = null;
 let nextServer = null;
-let bridgeProc = null;
 let rojoManagerRef = null;
 let localLlmProc = null;
 let hunyuanPackProc = null;
@@ -48,7 +47,6 @@ const localLlmState = { state: "off", progress: 0, error: null };
 const hunyuanState = { state: "off", progress: 0, error: null };
 
 const PORT = 3000;
-const BRIDGE_PORT = 8765;
 const LOCAL_LLM_PORT = 9290;
 const LOCAL_LLM_URL = `http://127.0.0.1:${LOCAL_LLM_PORT}`;
 const LOCAL_LLM_MODEL = "Qwen3-8B-Q4_K_M.gguf";
@@ -690,109 +688,9 @@ function killNextServer() {
 }
 
 // ---------------------------------------------------------------------------
-// Vexa Bridge — local MCP client for Roblox Studio (127.0.0.1:8765).
-// The bridge is bundled with the app (resources/bridge) and started
-// automatically so the app can connect to Studio without a plugin.
-// ---------------------------------------------------------------------------
+// 
 
-function getBridgeScript() {
-  if (isDev) return path.join(__dirname, "..", "bridge", "vexa-bridge.mjs");
-  return path.join(process.resourcesPath, "bridge", "vexa-bridge.mjs");
-}
-
-async function isBridgeRunning() {
-  try {
-    const ctrl = new AbortController();
-    const t = setTimeout(() => ctrl.abort(), 2000);
-    const res = await fetch(`http://127.0.0.1:${BRIDGE_PORT}/health`, { signal: ctrl.signal });
-    clearTimeout(t);
-    return res.ok;
-  } catch {
-    return false;
-  }
-}
-
-async function startBridge() {
-  if (await isBridgeRunning()) {
-    console.log("[electron] bridge already running on", BRIDGE_PORT);
-    return;
-  }
-  const script = getBridgeScript();
-  if (!fs.existsSync(script)) {
-    console.error("[electron] bridge script not found:", script);
-    return;
-  }
-  const nodeBin = findNode();
-  console.log("[electron] starting bridge:", script, "with", nodeBin);
-  bridgeProc = spawn(nodeBin, [script], {
-    cwd: path.dirname(script),
-    env: { ...process.env, VEXA_BRIDGE_PORT: String(BRIDGE_PORT) },
-    windowsHide: true,
-    stdio: ["ignore", "pipe", "pipe"],
-  });
-  bridgeProc.stdout.on("data", (d) => console.log("[bridge]", d.toString()));
-  bridgeProc.stderr.on("data", (d) => console.error("[bridge]", d.toString()));
-  bridgeProc.on("error", (e) => console.error("[bridge] spawn error:", e.message));
-  bridgeProc.on("close", (code) => {
-    console.log("[bridge] exited", code);
-    bridgeProc = null;
-  });
-}
-
-function killBridge() {
-  if (!bridgeProc) return;
-  const pid = bridgeProc.pid;
-  bridgeProc = null;
-  if (!pid) return;
-  try {
-    if (process.platform === "win32") {
-      exec(`taskkill /pid ${pid} /T /F`, { windowsHide: true });
-    } else {
-      process.kill(pid, "SIGTERM");
-    }
-  } catch (e) {
-    console.error("[electron] kill bridge:", e.message);
-  }
-}
-
-// Keep the bundled Vexa Studio plugin in sync with %LOCALAPPDATA%\Roblox\Plugins
-// so Studio loads it automatically across version updates.
-function ensureStudioPlugin() {
-  try {
-    const local = process.env.LOCALAPPDATA || path.join(process.env.USERPROFILE || "", "AppData", "Local");
-    const src = isDev
-      ? path.join(__dirname, "..", "bridge", "studio-plugin", "Vexa")
-      : path.join(process.resourcesPath, "bridge", "studio-plugin", "Vexa");
-    const dst = path.join(local, "Roblox", "Plugins", "Vexa");
-    if (!fs.existsSync(path.join(src, "init.lua"))) return;
-    fs.mkdirSync(dst, { recursive: true });
-    fs.copyFileSync(path.join(src, "init.lua"), path.join(dst, "init.lua"));
-    console.log("[electron] Vexa Studio plugin installed:", dst);
-  } catch (e) {
-    console.error("[electron] plugin install:", e.message);
-  }
-}
-
-// Keep the bridge alive: if it dies (crash, kill, update), start it again within
-// a few seconds so the app never gets stuck in "disconnected" permanently.
-let bridgeWatchdog = null;
-function superviseBridge() {
-  if (bridgeWatchdog) return;
-  bridgeWatchdog = setInterval(async () => {
-    try {
-      const up = await isBridgeRunning();
-      if (!up) {
-        console.log("[electron] bridge not running, restarting...");
-        startBridge();
-      }
-    } catch (e) {
-      console.error("[electron] bridge watchdog error:", e.message);
-    }
-  }, 5000);
-  bridgeWatchdog.unref && bridgeWatchdog.unref();
-}
-
-function isAllowedUrl(url) {
+function isAllowedUrlrl(url) {
   if (!url) return false;
   if (url.startsWith(`http://localhost:${PORT}`)) return true;
   if (isDev && url.startsWith("http://127.0.0.1:") ) return true;
@@ -1338,7 +1236,6 @@ app.on("window-all-closed", () => {
 app.on("before-quit", () => {
   appIsQuitting = true;
   killNextServer();
-  killBridge();
   killLocalLlm();
   killHunyuan();
   try { rojoManagerRef && rojoManagerRef.stop(); } catch {}

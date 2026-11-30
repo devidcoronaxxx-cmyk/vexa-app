@@ -5,7 +5,7 @@ import { useEffect, useState } from "react"
 import { Navbar } from "../components/navbar"
 import { Footer } from "../components/footer"
 
-const SERIF = "Georgia, 'Times New Roman', serif"
+const SERIF = "'Space Grotesk', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 const SANS = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 const INK = "#1a1f2e"
 const CREAM = "#ffffff"
@@ -37,7 +37,7 @@ export default function DownloadPage() {
           <Image src="/icons/vexa-mark-navy.png" alt="Vexa" width={42} height={42} style={{ objectFit: "contain" }} />
         </div>
 
-        <h1 style={{ fontFamily: SERIF, fontWeight: 400, fontSize: "clamp(40px,6vw,62px)", letterSpacing: "-0.015em", margin: "0 0 18px", color: INK }}>
+        <h1 style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(40px,6vw,62px)", letterSpacing: "-0.04em", margin: "0 0 18px", background: "linear-gradient(160deg, #131a2e 20%, #4f46e5 100%)", WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent", color: INK }}>
           Scarica Vexa
         </h1>
 
@@ -63,7 +63,7 @@ export default function DownloadPage() {
               <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
                 <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: ACCENT, border: `1px solid ${ACCENT}55`, borderRadius: 999, padding: "4px 11px" }}>{t.tag}</span>
               </div>
-              <h3 style={{ fontFamily: SERIF, fontWeight: 400, fontSize: 26, margin: "10px 0 6px", color: INK }}>{t.name}</h3>
+              <h3 style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 26, margin: "10px 0 6px", color: INK }}>{t.name}</h3>
               <p style={{ fontSize: 13.5, color: "rgba(26,31,46,0.6)", lineHeight: 1.6, margin: "0 0 18px" }}>{t.desc}</p>
               <div style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 18, fontSize: 13, color: "rgba(26,31,46,0.7)" }}>
                 <div><b>RAM:</b> {t.ram}</div>
@@ -82,7 +82,7 @@ export default function DownloadPage() {
 
       <section style={{ maxWidth: 880, margin: "0 auto", padding: "0 24px 40px" }}>
         <div style={{ background: "#fff", border: "1px solid #e5e5e5", borderRadius: 16, padding: "24px 22px" }}>
-          <h3 style={{ fontFamily: SERIF, fontWeight: 400, fontSize: 22, margin: "0 0 8px", color: INK }}>Codice aperto, nessun virus</h3>
+          <h3 style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 22, margin: "0 0 8px", color: INK }}>Codice aperto, nessun virus</h3>
           <p style={{ fontSize: 13.5, color: "rgba(26,31,46,0.6)", lineHeight: 1.65, margin: "0 0 14px" }}>
             Tutto il progetto è pubblico su GitHub: puoi leggere ogni riga di codice e verificare che non ci sia nulla di malevolo.
           </p>

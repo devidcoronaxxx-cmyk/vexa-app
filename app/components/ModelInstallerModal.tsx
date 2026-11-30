@@ -55,7 +55,7 @@ export default function ModelInstallerModal({ open, onClose }: { open: boolean; 
 
         <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 18 }}>
           {TIERS.map(t => (
-            <label key={t.key} style={{ display: "flex", gap: 10, alignItems: "flex-start", padding: 12, borderRadius: 10, border: `1px solid ${tier === t.key ? "#fcd846" : "rgba(255,255,255,0.1)"}`, background: tier === t.key ? "rgba(252,216,70,0.06)" : "transparent", cursor: "pointer" }}>
+            <label key={t.key} style={{ display: "flex", gap: 10, alignItems: "flex-start", padding: 12, borderRadius: 10, border: `1px solid ${tier === t.key ? "#818cf8" : "rgba(255,255,255,0.1)"}`, background: tier === t.key ? "rgba(99,102,241,0.06)" : "transparent", cursor: "pointer" }}>
               <input type="radio" name="tier" value={t.key} checked={tier === t.key} onChange={() => setTier(t.key)} style={{ marginTop: 3 }} />
               <div>
                 <div style={{ fontWeight: 700, fontSize: 14 }}>{t.label} <span style={{ fontWeight: 400, color: "rgba(255,255,255,0.4)", fontSize: 12 }}>({t.size})</span></div>
@@ -78,7 +78,7 @@ export default function ModelInstallerModal({ open, onClose }: { open: boolean; 
           <button onClick={onClose} disabled={installing} style={{ padding: "10px 18px", borderRadius: 10, border: "1px solid rgba(255,255,255,0.12)", background: "transparent", color: "rgba(255,255,255,0.7)", cursor: "pointer", fontFamily: "inherit" }}>
             Salta (usa cloud)
           </button>
-          <button onClick={start} disabled={installing || done} style={{ padding: "10px 18px", borderRadius: 10, border: "none", background: "linear-gradient(135deg,#fcd846,#f2b705)", color: "#141005", fontWeight: 700, cursor: installing || done ? "default" : "pointer", fontFamily: "inherit" }}>
+          <button onClick={start} disabled={installing || done} style={{ padding: "10px 18px", borderRadius: 10, border: "none", background: "linear-gradient(135deg,#818cf8,#f2b705)", color: "#ffffff", fontWeight: 700, cursor: installing || done ? "default" : "pointer", fontFamily: "inherit" }}>
             {installing ? "Installazione..." : done ? "Fatto" : "Installa"}
           </button>
         </div>

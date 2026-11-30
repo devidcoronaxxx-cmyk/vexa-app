@@ -68,14 +68,14 @@ ol, ul, menu { list-style: none; margin: 0; padding: 0; }
   --grad-brand:           linear-gradient(135deg, #fcd846 0%, #fcd846 55%, #ffe98a 100%);
   --grad-brand-soft:      linear-gradient(135deg, #ffe98a 0%, #fcd846 35%, #a78bfa 80%, #c4b5fd 100%);
   --grad-text:            linear-gradient(135deg, #ffe98a 0%, #fcd846 38%, #a78bfa 100%);
-  --glow-brand:           0 2px 24px rgba(252,216,70,0.35);
+  --glow-brand:           0 2px 24px rgba(99,102,241,0.40);
   --glow-brand-lg:        0 8px 48px rgba(252,216,70,0.40);
 
 
   --lime:                 #fcd846;
   --lime-bright:          #ffe98a;
   --lime-deep:            #f2b705;
-  --lime-glow:            rgba(252,216,70,0.35);
+  --lime-glow:            rgba(99,102,241,0.40);
   --grad-lime:            linear-gradient(135deg, #ffe98a 0%, #fcd846 45%, #f7d774 100%);
   --grad-lime-violet:     linear-gradient(135deg, #ffe98a 0%, #fcd846 35%, #c7b9ff 80%, #e3dcff 100%);
 
@@ -83,7 +83,7 @@ ol, ul, menu { list-style: none; margin: 0; padding: 0; }
   --topbar-bg:            rgba(10,10,10,0.85);
   --card-shadow:          0 1px 3px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.3);
   --shadow-lg:            0 20px 60px rgba(0,0,0,0.5);
-  --selection-bg:         rgba(252,216,70,0.35);
+  --selection-bg:         rgba(99,102,241,0.40);
   --selection-text:       #fff;
 
 
@@ -116,13 +116,13 @@ ol, ul, menu { list-style: none; margin: 0; padding: 0; }
   --input-bg:             rgba(20,20,20,0.65);
   --input-border:         rgba(255,255,255,0.10);
   --input-border-focus:   rgba(150,130,255,0.55);
-  --input-shadow-focus:   0 0 0 3px rgba(252,216,70,0.16);
+  --input-shadow-focus:   0 0 0 3px rgba(99,102,241,0.18);
 
 
   --spinner-track:        rgba(255,255,255,0.12);
   --spinner-head:         #a5b4fc;
   --accent-ok:            #a78bfa;
-  --accent-glow-soft:     rgba(252,216,70,0.30);
+  --accent-glow-soft:     rgba(99,102,241,0.26);
 
 
   --scrollbar-track:      #111111;
@@ -138,7 +138,7 @@ ol, ul, menu { list-style: none; margin: 0; padding: 0; }
 
 
   --ambient-blur: 140px;
-  --blob-a-bg: radial-gradient(circle, rgba(252,216,70,0.10) 0%, transparent 65%);
+  --blob-a-bg: radial-gradient(circle, rgba(99,102,241,0.10) 0%, transparent 65%);
   --blob-b-bg: radial-gradient(circle, rgba(167,139,250,0.12) 0%, transparent 65%);
   --blob-c-bg: radial-gradient(circle, rgba(196,181,253,0.10) 0%, transparent 65%);
   --stars-opacity: 0.35;
@@ -243,7 +243,7 @@ html, body {
   background: linear-gradient(135deg, #fcd846 0%, #fcd846 55%, #ffe98a 100%);
   background-size: 160% 160%;
   color: #060810; border: none; border-radius: var(--r-sm);
-  box-shadow: 0 2px 20px rgba(252,216,70,0.30), inset 0 1px 0 rgba(255,255,255,0.25);
+  box-shadow: 0 2px 20px rgba(99,102,241,0.26), inset 0 1px 0 rgba(255,255,255,0.25);
   transition: transform 0.2s, box-shadow 0.2s, background-position 0.4s;
 }
 .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 36px rgba(252,216,70,0.45), inset 0 1px 0 rgba(255,255,255,0.30); background-position: 100% 50%; }
@@ -512,7 +512,7 @@ input.glass:focus, textarea.glass:focus, select.glass:focus {
   color: #060810; border: none; border-radius: var(--r-md);
   background: linear-gradient(135deg, #fcd846 0%, #fcd846 55%, #ffe98a 100%);
   background-size: 160% 160%;
-  box-shadow: 0 4px 20px rgba(252,216,70,0.35), inset 0 1px 0 rgba(255,255,255,0.25);
+  box-shadow: 0 4px 20px rgba(99,102,241,0.40), inset 0 1px 0 rgba(255,255,255,0.25);
   transition: transform 0.2s cubic-bezier(0.16,1,0.3,1), box-shadow 0.2s, background-position 0.4s, filter 0.2s;
   position: relative; overflow: hidden;
 }
@@ -656,7 +656,7 @@ select {
 }
 
 @keyframes vxPulseGlow {
-  0%,100% { box-shadow: 0 0 0 0 rgba(252,216,70,0.30); }
+  0%,100% { box-shadow: 0 0 0 0 rgba(99,102,241,0.26); }
   50% { box-shadow: 0 0 0 6px rgba(252,216,70,0.05); }
 }
 
@@ -857,7 +857,7 @@ select {
 .vx-sky {
   position: fixed; inset: 0; z-index: 0; overflow: hidden;
   background:
-    radial-gradient(ellipse 120% 90% at 50% -20%, #0c0d14 0%, #060609 55%, #040405 100%);
+    radial-gradient(ellipse 120% 90% at 50% -20%, #0b0d12 0%, #08090f 55%, #06070b 100%);
   pointer-events: none;
 }
 .vx-sky::before {
@@ -874,10 +874,10 @@ select {
   will-change: transform;
   animation: vxAurDrift 26s ease-in-out infinite alternate;
 }
-.vx-sky .aur-a { width: 58vw; height: 58vw; left: -16vw; top: -22vw; background: radial-gradient(circle, rgba(252,216,70,0.30) 0%, rgba(252,216,70,0.10) 42%, transparent 72%); }
-.vx-sky .aur-b { width: 52vw; height: 52vw; right: -18vw; top: -12vw; background: radial-gradient(circle, rgba(167,139,250,0.34) 0%, rgba(196,181,253,0.12) 45%, transparent 74%); animation-delay: -8s; }
-.vx-sky .aur-c { width: 46vw; height: 46vw; left: 8vw; bottom: -30vw; background: radial-gradient(circle, rgba(252,216,70,0.16) 0%, rgba(167,139,250,0.14) 48%, transparent 75%); animation-delay: -16s; }
-.vx-sky .aur-d { width: 30vw; height: 30vw; right: 12vw; bottom: -14vw; background: radial-gradient(circle, rgba(157,139,255,0.24) 0%, transparent 70%); animation-delay: -4s; }
+.vx-sky .aur-a { width: 58vw; height: 58vw; left: -16vw; top: -22vw; background: radial-gradient(circle, rgba(99,102,241,0.26) 0%, rgba(99,102,241,0.10) 42%, transparent 72%); }
+.vx-sky .aur-b { width: 52vw; height: 52vw; right: -18vw; top: -12vw; background: radial-gradient(circle, rgba(129,140,248,0.28) 0%, rgba(165,180,252,0.12) 45%, transparent 74%); animation-delay: -8s; }
+.vx-sky .aur-c { width: 46vw; height: 46vw; left: 8vw; bottom: -30vw; background: radial-gradient(circle, rgba(99,102,241,0.18) 0%, rgba(139,92,246,0.14) 48%, transparent 75%); animation-delay: -16s; }
+.vx-sky .aur-d { width: 30vw; height: 30vw; right: 12vw; bottom: -14vw; background: radial-gradient(circle, rgba(99,102,241,0.20) 0%, transparent 70%); animation-delay: -4s; }
 @keyframes vxAurDrift {
   0%   { transform: translate(0, 0) scale(1); }
   33%  { transform: translate(3vw, -2vh) scale(1.08); }
@@ -915,7 +915,7 @@ select {
   position: relative; isolation: isolate; overflow: hidden;
   border-radius: 24px;
   background:
-    radial-gradient(ellipse 120% 90% at 12% -30%, rgba(252,216,70,0.16) 0%, transparent 55%),
+    radial-gradient(ellipse 120% 90% at 12% -30%, rgba(99,102,241,0.18) 0%, transparent 55%),
     radial-gradient(ellipse 110% 80% at 96% 130%, rgba(167,139,250,0.20) 0%, transparent 55%),
     linear-gradient(180deg, rgba(255,255,255,0.045) 0%, rgba(255,255,255,0.012) 100%);
   box-shadow:
@@ -934,7 +934,7 @@ select {
 }
 .vx-hero-panel::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit;
-  background: radial-gradient(ellipse 60% 120% at 50% -10%, rgba(252,216,70,0.10) 0%, transparent 60%);
+  background: radial-gradient(ellipse 60% 120% at 50% -10%, rgba(99,102,241,0.10) 0%, transparent 60%);
   pointer-events: none; z-index: 1;
   animation: vxHeroBreathe 6s ease-in-out infinite;
 }
@@ -1004,8 +1004,8 @@ select {
 }
 .vx-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(252,216,70,0.35);
-  box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 40px rgba(252,216,70,0.10);
+  border-color: rgba(99,102,241,0.40);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 40px rgba(99,102,241,0.10);
 }
 .vx-card:hover::before {
   opacity: 1;
@@ -1027,7 +1027,7 @@ select {
   color: #fff;
   box-shadow: 0 0 18px rgba(252,216,70,0.12);
 }
-.vx-chip-lime { border-color: rgba(252,216,70,0.32); background: rgba(252,216,70,0.10); color: #ffe98a; }
+.vx-chip-lime { border-color: rgba(252,216,70,0.32); background: rgba(99,102,241,0.10); color: #ffe98a; }
 .vx-chip-violet { border-color: rgba(167,139,250,0.32); background: rgba(167,139,250,0.10); color: #c4b5fd; }
 
 /* -- inputs --------------------------------------------------- */
@@ -1064,7 +1064,7 @@ select {
 
 /* -- scrollbar, selection ------------------------------------- */
 .vx-sky ~ .vx-app { position: relative; z-index: 10; }
-.vx-app .vx-sel { background: rgba(252,216,70,0.35); }
+.vx-app .vx-sel { background: rgba(99,102,241,0.40); }
 
 @media (prefers-reduced-motion: reduce) {
   .vx-sky .aur, .vx-sky .grain, .vx-grad-anim, .vx-hero-panel::after { animation: none; }
@@ -1217,7 +1217,7 @@ body::after {
   color: #05070c !important; border: none; border-radius: 14px; overflow: hidden;
   background: linear-gradient(135deg, #ffe98a 0%, #fcd846 45%, #ffe98a 100%);
   background-size: 180% 180%;
-  box-shadow: 0 0 0 1px rgba(252,216,70,0.4), 0 10px 34px rgba(252,216,70,0.30), inset 0 1px 0 rgba(255,255,255,0.6);
+  box-shadow: 0 0 0 1px rgba(252,216,70,0.4), 0 10px 34px rgba(99,102,241,0.26), inset 0 1px 0 rgba(255,255,255,0.6);
   transition: transform 0.2s cubic-bezier(0.16,1,0.3,1), box-shadow 0.25s, background-position 0.4s, filter 0.2s;
 }
 .vx-neon-btn::after {
@@ -1249,7 +1249,7 @@ body::after {
 .vx-neon-btn-ghost:hover {
   border-color: rgba(252,216,70,0.5);
   background: rgba(252,216,70,0.07);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 8px 28px rgba(252,216,70,0.16);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 8px 28px rgba(99,102,241,0.18);
   transform: translateY(-2px);
 }
 
@@ -1260,9 +1260,9 @@ body::after {
   font-family: var(--font-display); font-size: 11px; font-weight: 700;
   letter-spacing: 2px; text-transform: uppercase;
   color: var(--x-lime-bright);
-  background: linear-gradient(180deg, rgba(252,216,70,0.10), rgba(252,216,70,0.03));
-  border: 1px solid rgba(252,216,70,0.30);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 24px rgba(252,216,70,0.10);
+  background: linear-gradient(180deg, rgba(99,102,241,0.10), rgba(252,216,70,0.03));
+  border: 1px solid rgba(99,102,241,0.26);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 24px rgba(99,102,241,0.10);
 }
 
 /* ---- section headings --------------------------------------- */
@@ -1317,7 +1317,7 @@ body::after {
 @keyframes vxPulseRing { 0% { transform: scale(0.7); opacity: 0.9; } 100% { transform: scale(1.6); opacity: 0; } }
 
 /* ---- spotlight (mouse-follow hint, used by components) ------- */
-.vx-spot { position: absolute; border-radius: 999px; pointer-events: none; background: radial-gradient(circle, rgba(252,216,70,0.16), transparent 70%); filter: blur(24px); }
+.vx-spot { position: absolute; border-radius: 999px; pointer-events: none; background: radial-gradient(circle, rgba(99,102,241,0.18), transparent 70%); filter: blur(24px); }
 
 /* ---- media helpers ------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
