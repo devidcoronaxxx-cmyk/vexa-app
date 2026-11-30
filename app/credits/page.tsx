@@ -1,6 +1,6 @@
 "use client"
 
-import { Navbar } from "../components/navbar"
+import { NavbarWithTheme } from "../components/NavbarWithTheme"
 import { Footer } from "../components/footer"
 
 const SERIF = "'Space Grotesk', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
@@ -12,7 +12,7 @@ const ACCENT = "#3b5bdb"
 export default function CreditsPage() {
   return (
     <div style={{ minHeight: "100vh", background: CREAM, fontFamily: SANS, color: INK }}>
-      <Navbar activePage="credits" />
+      <NavbarWithTheme activePage="credits" />
 
       <section style={{
         display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
@@ -57,6 +57,6 @@ export default function CreditsPage() {
       </section>
 
       <Footer />
-    </div>
+      </div>
   )
 }

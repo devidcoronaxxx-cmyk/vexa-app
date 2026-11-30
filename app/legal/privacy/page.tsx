@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Navbar } from "../../components/navbar";
+import { NavbarWithTheme } from "../../components/NavbarWithTheme";
 import { Footer } from "../../components/footer";
 
 export const metadata: Metadata = {
@@ -34,7 +34,7 @@ export default function PrivacyPage() {
         <div className="pr-grain" />
       </div>
 
-      <Navbar
+      <NavbarWithTheme
         activePage="privacy"
         rightSlot={
           <div className="topbar-actions" style={{ display: "flex", gap: 8 }}>

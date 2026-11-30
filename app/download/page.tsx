@@ -4,6 +4,7 @@ import Image from "next/image"
 import { useEffect, useState } from "react"
 import { Navbar } from "../components/navbar"
 import { Footer } from "../components/footer"
+import { ThemeProvider } from "../components/ThemeProvider"
 
 const SERIF = "'Space Grotesk', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 const SANS = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
@@ -29,7 +30,8 @@ export default function DownloadPage() {
   }, [])
 
   return (
-    <div style={{ minHeight: "100vh", background: CREAM, fontFamily: SANS, color: INK }}>
+    <ThemeProvider>
+      <div style={{ minHeight: "100vh", background: CREAM, fontFamily: SANS, color: INK }}>
       <Navbar activePage="download" />
 
       <section style={{ display: "flex", flexDirection: "column", alignItems: "center", padding: "clamp(72px,10vw,120px) 24px clamp(48px,6vw,72px)", textAlign: "center" }}>
@@ -112,6 +114,7 @@ export default function DownloadPage() {
       </section>
 
       <Footer />
-    </div>
+      </div>
+    </ThemeProvider>
   )
 }
