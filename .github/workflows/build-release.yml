@@ -1,0 +1,117 @@
+name: Build & Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version tag (e.g. v1.8.1)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run electron:build:mid
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer
+          path: |
+            release/Vexa Setup *.exe
+            release/Vexa Setup *.exe.blockmap
+            release/latest.yml
+          retention-days: 5
+
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run electron:build:linux
+      - name: Upload Linux installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-installer
+          path: |
+            release/*.tar.gz
+            release/*.AppImage
+            release/*.deb
+          retention-days: 5
+
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run electron:build:mac
+      - name: Upload macOS installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-installer
+          path: |
+            release/*.dmg
+            release/*.zip
+            release/*.blockmap
+          retention-days: 5
+
+  release:
+    needs: [build-windows, build-linux, build-macos]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: List artifacts
+        run: find artifacts -type f -name "*" | sort
+      - name: Fix latest.yml for GitHub asset naming
+        run: |
+          # GitHub converts spaces to dots in asset names
+          # latest.yml from Windows build has "Vexa-Setup-1.8.1.exe" but actual asset will be "Vexa.Setup.1.8.1.exe"
+          cd artifacts/windows-installer
+          if [ -f latest.yml ]; then
+            sed -i 's/Vexa-Setup-/Vexa.Setup./g' latest.yml
+            echo "Fixed latest.yml:"
+            cat latest.yml
+          fi
+      - name: Create Release
+        uses: softprops/action-gh-release@v1
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Vexa ${{ github.ref_name }}
+          draft: false
+          prerelease: false
+          files: |
+            artifacts/windows-installer/Vexa Setup *.exe
+            artifacts/windows-installer/Vexa Setup *.exe.blockmap
+            artifacts/windows-installer/latest.yml
+            artifacts/linux-installer/*.tar.gz
+            artifacts/linux-installer/*.AppImage
+            artifacts/linux-installer/*.deb
+            artifacts/macos-installer/*.dmg
+            artifacts/macos-installer/*.zip
+            artifacts/macos-installer/*.blockmap
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
